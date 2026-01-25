@@ -11,9 +11,9 @@ This folder contains architecture diagrams, data schemas, design decisions, and 
 | Folder/File | Description | Status |
 |-------------|-------------|--------|
 | [c4/](c4/) | C4 architecture diagrams (Context, Container, Component, Code) | To be created |
-| [data/](data/) | Data schemas and storage design | To be created |
+| [data/](data/) | Data schemas and storage design | ✅ |
 | [decisions/](decisions/) | Architectural Decision Records (ADRs) | To be created |
-| [architecture-overview.md](architecture-overview.md) | High-level architecture summary | To be created |
+| [architecture-overview.md](architecture-overview.md) | High-level architecture summary | ✅ |
 | [tech-stack.md](tech-stack.md) | Technology stack rationale | To be created |
 | [patterns.md](patterns.md) | Key architectural patterns in use | To be created |
 
@@ -82,10 +82,11 @@ C4 model architecture diagrams:
 ### data/
 
 Data design and schemas:
-- **feature-schema.md** - Feature JSON structure
-- **settings-schema.md** - Settings structure
-- **storage-architecture.md** - File-based storage design
-- **context-loading.md** - Context file system
+- **_index.md** - Data folder overview
+- **storage-architecture.md** - Complete file system organization, storage hierarchy, backup strategy
+- **feature-schema.md** - Feature JSON structure, field reference, validation rules
+- **settings-schema.md** - Global and project settings, credentials, keyboard shortcuts
+- **session-schema.md** - Agent session structure, message types, session lifecycle
 
 ### decisions/
 
