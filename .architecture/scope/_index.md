@@ -10,6 +10,7 @@ This folder contains the problem statement, goals, requirements, and boundaries 
 
 | File | Description | Status |
 |------|-------------|--------|
+| [guides/](guides/) | Usage guides (getting started, best practices, deployment, troubleshooting) | ✅ |
 | [problem-statement.md](problem-statement.md) | The problem Automaker solves | To be created |
 | [goals-and-objectives.md](goals-and-objectives.md) | Primary objectives and success criteria | To be created |
 | [user-stories/](user-stories/) | User stories for all personas | To be created |
