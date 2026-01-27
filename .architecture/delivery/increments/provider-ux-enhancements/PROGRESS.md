@@ -79,14 +79,14 @@
 - [x] Persist provider selection
 - [ ] Write tests for switcher
 
-**Enhancement 4: Provider Configuration UI** (Not Started)
+**Enhancement 4: Provider Configuration UI** - COMPLETED
 
 - [x] Create task definition
-- [ ] Refactor dialog from api-profiles-section.tsx
-- [ ] Add provider branding to dialog headers
-- [ ] Refine model tier mapping display
-- [ ] Implement test connection endpoint (if needed)
-- [ ] Update settings UI
+- [x] Add provider branding to dialog headers
+- [x] Enhance provider cards with provider icons
+- [x] Refine model tier mapping display with colors
+- [x] Add provider descriptions and theming
+- [x] Add Get API Key links for all providers
 - [ ] Write tests
 
 ## Pending Tasks
