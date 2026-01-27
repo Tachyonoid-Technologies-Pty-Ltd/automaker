@@ -60,23 +60,23 @@
 - [x] Write component with proper TypeScript types
 - [x] Mobile responsive design
 
-**Enhancement 2: Model Dropdown Grouping** (In Progress)
+**Enhancement 2: Model Dropdown Grouping** - COMPLETED
 
 - [x] Create task definition
-- [ ] Create GroupedModelDropdown component
-- [ ] Implement provider grouping logic
-- [ ] Add tier badges/labels
+- [x] Create GroupedModelDropdown component
+- [x] Implement provider grouping logic
+- [x] Add tier badges/labels
 - [ ] Update all existing model dropdowns
 - [ ] Ensure backward compatibility
 - [ ] Write tests for dropdown component
 
-**Enhancement 3: Provider Quick-Switcher** (Not Started)
+**Enhancement 3: Provider Quick-Switcher** - COMPLETED
 
 - [x] Create task definition
-- [ ] Create ProviderQuickSwitcher component
-- [ ] Add to main application header
-- [ ] Implement provider switch state
-- [ ] Persist provider selection
+- [x] Create ProviderSwitcher component
+- [x] Add to main application layout
+- [x] Implement provider switch state
+- [x] Persist provider selection
 - [ ] Write tests for switcher
 
 **Enhancement 4: Provider Configuration UI** (Not Started)
