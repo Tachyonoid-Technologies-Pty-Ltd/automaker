@@ -196,7 +196,10 @@ export function ProviderSelectionStep({
         onOpenChange(open);
       }}
     >
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-popover/95 backdrop-blur-xl">
+      <DialogContent
+        className="max-w-3xl max-h-[90vh] overflow-y-auto bg-popover/95 backdrop-blur-xl"
+        showCloseButton={false}
+      >
         <DialogHeader>
           <DialogTitle className="text-2xl">
             {currentStep === 'selection'

@@ -95,7 +95,13 @@ export function SetupView() {
         setCurrentStep('provider-selection');
         break;
       case 'github':
-        setCurrentStep('providers');
+        // If a provider was configured, go back to provider-selection
+        // Otherwise go back to the old providers step
+        if (providerConfigured) {
+          setCurrentStep('provider-selection');
+        } else {
+          setCurrentStep('providers');
+        }
         break;
     }
   };
@@ -120,6 +126,8 @@ export function SetupView() {
   useEffect(() => {
     if (currentStep === 'provider-selection') {
       setShowProviderSelection(true);
+    } else {
+      setShowProviderSelection(false);
     }
   }, [currentStep]);
 
