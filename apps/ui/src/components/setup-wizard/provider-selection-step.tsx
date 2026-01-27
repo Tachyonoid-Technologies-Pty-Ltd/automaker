@@ -188,7 +188,14 @@ export function ProviderSelectionStep({
     : AnthropicIcon;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={(open) => {
+        // Only allow closing through explicit buttons, not backdrop click or Escape
+        if (!open) return;
+        onOpenChange(open);
+      }}
+    >
       <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-popover/95 backdrop-blur-xl">
         <DialogHeader>
           <DialogTitle className="text-2xl">
