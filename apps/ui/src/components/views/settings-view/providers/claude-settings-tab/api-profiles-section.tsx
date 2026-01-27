@@ -49,6 +49,7 @@ import type {
 } from '@automaker/types';
 import { CLAUDE_PROVIDER_TEMPLATES } from '@automaker/types';
 import { Badge } from '@/components/ui/badge';
+import { AnthropicIcon, GlmIcon, MiniMaxIcon, OpenRouterIcon } from '@/components/ui/provider-icon';
 
 // Generate unique ID for providers
 function generateProviderId(): string {
@@ -84,6 +85,47 @@ const CLAUDE_MODEL_LABELS: Record<ClaudeModelAlias, string> = {
   haiku: 'Claude Haiku',
   sonnet: 'Claude Sonnet',
   opus: 'Claude Opus',
+};
+
+// Tier badge colors for visual mapping
+const TIER_BADGE_COLORS: Record<ClaudeModelAlias, string> = {
+  haiku: 'bg-sky-500/20 text-sky-600 dark:text-sky-400 border-sky-500/30',
+  sonnet: 'bg-violet-500/20 text-violet-600 dark:text-violet-400 border-violet-500/30',
+  opus: 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-500/30',
+};
+
+// Get provider icon component
+function getProviderIconComponent(providerType: ClaudeCompatibleProviderType) {
+  switch (providerType) {
+    case 'anthropic':
+      return AnthropicIcon;
+    case 'glm':
+      return GlmIcon;
+    case 'minimax':
+      return MiniMaxIcon;
+    case 'openrouter':
+      return OpenRouterIcon;
+    default:
+      return Server;
+  }
+}
+
+// Provider type descriptions for branding
+const PROVIDER_TYPE_DESCRIPTIONS: Record<ClaudeCompatibleProviderType, string> = {
+  anthropic: 'Official Anthropic API with full Claude model support',
+  glm: 'Cost-effective alternative with competitive performance',
+  minimax: 'Optimized for China region with low latency',
+  openrouter: 'Access to 300+ models through one API',
+  custom: 'Your custom Claude-compatible endpoint',
+};
+
+// Provider template URLs for getting API keys
+const PROVIDER_API_KEY_URLS: Record<ClaudeCompatibleProviderType, string> = {
+  anthropic: 'https://console.anthropic.com/settings/keys',
+  glm: 'https://platform.z.ai/',
+  minimax: 'https://www.minimaxi.com/user-center/basic-information/interface-key',
+  openrouter: 'https://openrouter.ai/keys',
+  custom: '',
 };
 
 interface ModelFormEntry {
@@ -403,6 +445,41 @@ export function ApiProfilesSection() {
             </DialogDescription>
           </DialogHeader>
 
+          {/* Provider Branding Header */}
+          {formData.providerType && (
+            <div className="flex items-center gap-4 p-4 rounded-lg bg-muted/30 border border-border/50">
+              {(() => {
+                const ProviderIcon = getProviderIconComponent(formData.providerType);
+                return (
+                  <div
+                    className={cn(
+                      'flex items-center justify-center w-12 h-12 rounded-lg shrink-0',
+                      PROVIDER_TYPE_COLORS[formData.providerType]
+                    )}
+                  >
+                    <ProviderIcon className="w-6 h-6" />
+                  </div>
+                );
+              })()}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-1">
+                  <h3 className="font-semibold text-foreground">
+                    {PROVIDER_TYPE_LABELS[formData.providerType]}
+                  </h3>
+                  <Badge
+                    variant="secondary"
+                    className={cn('text-xs shrink-0', PROVIDER_TYPE_COLORS[formData.providerType])}
+                  >
+                    {formData.providerType}
+                  </Badge>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {PROVIDER_TYPE_DESCRIPTIONS[formData.providerType]}
+                </p>
+              </div>
+            </div>
+          )}
+
           <div className="space-y-4 py-4">
             {/* Name */}
             <div className="space-y-2">
@@ -465,14 +542,15 @@ export function ApiProfilesSection() {
                   {showApiKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </Button>
               </div>
-              {currentTemplate?.apiKeyUrl && (
+              {(currentTemplate?.apiKeyUrl || PROVIDER_API_KEY_URLS[formData.providerType]) && (
                 <a
-                  href={currentTemplate.apiKeyUrl}
+                  href={currentTemplate?.apiKeyUrl || PROVIDER_API_KEY_URLS[formData.providerType]}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 text-xs text-brand-500 hover:text-brand-400"
                 >
-                  Get API Key from {currentTemplate.name} <ExternalLink className="w-3 h-3" />
+                  Get API Key from {PROVIDER_TYPE_LABELS[formData.providerType]}{' '}
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               )}
             </div>
@@ -829,6 +907,7 @@ interface ProviderCardProps {
 
 function ProviderCard({ provider, onEdit, onDelete, onToggleEnabled }: ProviderCardProps) {
   const isEnabled = provider.enabled !== false;
+  const ProviderIcon = getProviderIconComponent(provider.providerType);
 
   return (
     <div
@@ -840,6 +919,16 @@ function ProviderCard({ provider, onEdit, onDelete, onToggleEnabled }: ProviderC
       )}
     >
       <div className="flex items-start justify-between gap-4">
+        {/* Provider Icon */}
+        <div
+          className={cn(
+            'flex items-center justify-center w-10 h-10 rounded-lg shrink-0',
+            PROVIDER_TYPE_COLORS[provider.providerType]
+          )}
+        >
+          <ProviderIcon className="w-5 h-5" />
+        </div>
+
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <h4 className="font-medium text-foreground truncate">{provider.name}</h4>
@@ -867,13 +956,19 @@ function ProviderCard({ provider, onEdit, onDelete, onToggleEnabled }: ProviderC
                 <Badge
                   key={`${model.id}-${model.mapsToClaudeModel}`}
                   variant="outline"
-                  className="text-xs"
+                  className={cn(
+                    'text-xs gap-1',
+                    model.mapsToClaudeModel && TIER_BADGE_COLORS[model.mapsToClaudeModel]
+                  )}
                 >
-                  <span>{model.displayName || model.id}</span>
+                  <span className="font-medium">{model.displayName || model.id}</span>
                   {model.mapsToClaudeModel && (
-                    <span className="ml-1 text-muted-foreground">
-                      → {CLAUDE_MODEL_LABELS[model.mapsToClaudeModel]}
-                    </span>
+                    <>
+                      <span className="text-muted-foreground">→</span>
+                      <span className="font-semibold">
+                        {CLAUDE_MODEL_LABELS[model.mapsToClaudeModel]}
+                      </span>
+                    </>
                   )}
                 </Badge>
               ))}
