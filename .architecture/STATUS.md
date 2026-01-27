@@ -2,116 +2,91 @@
 
 ## Current State
 
-| Attribute | Value |
-|-----------|-------|
-| Phase | DOC_APPROVAL |
-| Active Increment | documentation-adoption |
-| Last Updated | 2026-01-25 10:00 |
+| Attribute        | Value                    |
+| ---------------- | ------------------------ |
+| Phase            | SCOPE                    |
+| Active Increment | provider-ux-enhancements |
+| Last Updated     | 2026-01-26               |
 
 ## Project Context
 
 **Scenario**: KFID Adoption of existing brownfield project
 
-This is a **documentation adoption** initiative for the Automaker project (v0.13.0), which is a mature, production-ready autonomous AI development studio. The project has comprehensive code but needs complete KFID-structured documentation to support future expansion and improvements.
+This is the Automaker project (v0.13.0), a mature, production-ready autonomous AI development studio. The project has completed documentation adoption (increment-01) and is now implementing feature enhancements (increment-02).
 
 ## Active Increment
 
-| Attribute | Value |
-|-----------|-------|
-| Name | Documentation Adoption |
-| Type | Documentation / Infrastructure |
-| User Story | As a developer or contributor, I want comprehensive KFID documentation so that I can understand the architecture, extend features, and maintain the system effectively |
-| Started | 2026-01-25 |
-| Target | TBD |
-| Complexity Tier | Large |
+| Attribute       | Value                                                                                                                                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| Name            | Provider UX Enhancements                                                                                                                                                                                                  |
+| Type            | Feature Enhancement                                                                                                                                                                                                       |
+| User Story      | As a new or existing Automaker user, I want to easily discover and configure alternative AI providers during setup and throughout the application, so that I can optimize costs and choose the best provider for my needs |
+| Started         | 2026-01-26                                                                                                                                                                                                                |
+| Target          | TBD                                                                                                                                                                                                                       |
+| Complexity Tier | Medium                                                                                                                                                                                                                    |
+| Related CR      | CR-001 (Accepted)                                                                                                                                                                                                         |     |
 
 ## Progress
 
+### Active Increment (provider-ux-enhancements)
+
+**Phase**: SCOPE (80% complete)
+
+- [x] Create increment folder structure
+- [x] Define user story and acceptance criteria
+- [x] Document scope boundaries
+- [x] Identify dependencies
+- [ ] Create UX designs and mockups
+- [ ] Design component architecture
+- [ ] Gate check: Scope Confirmed
+
 ### Completed
-- [x] Create development branch `docs/comprehensive-documentation`
-- [x] Initialize KFID structure (.architecture/ folders)
-- [x] Create MANIFEST.md with project identity and tech stack
 
-### In Progress
-- [ ] Create STATUS.md (this file)
-- [ ] Create _index.md files for all folders
-- [ ] Analyze codebase architecture
-- [ ] Document domain model and business logic
-- [ ] Document API contracts and integration patterns
-- [ ] Create UX documentation and user flows
-- [ ] Document data design and storage patterns
-- [ ] Create comprehensive usage guide
-
-### Pending
-- [ ] Generate C4 architecture diagrams
-- [ ] Document ADRs (Architectural Decision Records)
-- [ ] Create API contract documentation
-- [ ] Document data schemas
-- [ ] Create session reports
-- [ ] Gate check: Documentation Sign-off
-- [ ] Create pull request
+- [x] Documentation Adoption (increment-01) - 53 files created
 
 ## Blockers
 
 | Blocker | Impact | Owner | Due |
-|---------|--------|-------|-----|
-| None | - | - | - |
+| ------- | ------ | ----- | --- |
+| None    | -      | -     | -   |
 
 ## Last Session
 
-| Attribute | Value |
-|-----------|-------|
-| Date | 2026-01-25 |
-| Summary | Initialized KFID documentation structure for Automaker project. Created development branch, folder hierarchy, MANIFEST.md with complete technology stack and knowledge-base bindings. Beginning comprehensive codebase analysis and documentation generation. |
-| Next Actions | Complete folder index files, analyze monorepo architecture (apps/ui, apps/server, 7 shared libs), extract domain model, document APIs and workflows. |
+| Attribute    | Value                                                                                                                                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Date         | 2026-01-26                                                                                                                                                                                                                            |
+| Summary      | Created increment-02 for Provider UX Enhancements based on accepted CR-001. Defined user story, 4 enhancement areas, acceptance criteria, and scope boundaries. Identified that provider system already exists; this is pure UX work. |
+| Next Actions | Complete SCOPE phase by creating UX designs and component architecture. Then proceed to DESIGN phase.                                                                                                                                 |
 
 ## Gate History
 
-| Gate | Date | Status |
-|------|------|--------|
-| Scope Confirmed | 2026-01-25 | Passed |
-| Design Approved | - | Pending (code is design) |
-| Documentation Sign-off | - | Pending |
-| Implementation Complete | - | N/A (documentation increment) |
+### Increment 01: Documentation Adoption
 
-## Documentation Adoption Strategy
+| Gate                    | Date       | Status                     |
+| ----------------------- | ---------- | -------------------------- |
+| Scope Confirmed         | 2026-01-25 | ✅ Passed                  |
+| Design Approved         | 2026-01-25 | ✅ Passed (code is design) |
+| Documentation Sign-off  | 2026-01-26 | ✅ Passed                  |
+| Implementation Complete | 2026-01-26 | ✅ Passed                  |
 
-### Phase 1: Discovery (Completed)
-- ✅ Checked for existing KFID structure (none found)
-- ✅ Inventoried existing documentation (README.md, CLAUDE.md, docs/, CONTRIBUTING.md)
-- ✅ Scanned codebase structure (monorepo with apps/ and libs/)
-- ✅ Identified technology stack from package.json
+### Increment 02: Provider UX Enhancements
 
-### Phase 2: Analysis (In Progress)
-- Analyze apps/ui (React + Vite + Electron frontend)
-- Analyze apps/server (Express + WebSocket backend)
-- Analyze 7 shared libs packages
-- Extract domain model (Feature, Agent, Worktree, etc.)
-- Map API endpoints and WebSocket events
-- Document user flows and UI patterns
-
-### Phase 3: Reconciliation (Pending)
-- Keep accurate existing docs (README.md, CONTRIBUTING.md)
-- Generate missing docs from code analysis
-- Create KFID-structured documentation
-- Flag items needing manual review
-
-### Phase 4: Report (Pending)
-- Summary of what was generated
-- Documentation completeness score
-- Items requiring manual review
-- Next steps for maintenance
+| Gate                    | Date | Status         |
+| ----------------------- | ---- | -------------- |
+| Scope Confirmed         | -    | ⏳ Pending     |
+| Design Approved         | -    | ⏸️ Not Started |
+| Documentation Sign-off  | -    | ⏸️ Not Started |
+| Implementation Complete | -    | ⏸️ Not Started |
 
 ## Completed Increments
 
-| Increment | Description | Completed |
-|-----------|-------------|-----------|
-| None yet | First increment | - |
+| Increment              | Type          | Description                                                                                                      | Completed  |
+| ---------------------- | ------------- | ---------------------------------------------------------------------------------------------------------------- | ---------- |
+| documentation-adoption | Documentation | KFID documentation adoption - 53 files created including architecture diagrams, API contracts, ADRs, user guides | 2026-01-26 |
 
 ## Notes
 
-- This is an **adoption** scenario, not a greenfield init
-- Code is source of truth; documentation derived from code analysis
-- Existing README.md and docs/ folder provide valuable context
-- Target: 90%+ documentation completeness before sign-off
-- All generated docs marked with `[GENERATED BY ADOPTION]` and `[NEEDS MANUAL REVIEW]` where applicable
+- **Increment 02 Focus**: Pure UX enhancements - backend provider system already exists and works
+- **Key Insight**: Provider models can map to multiple Claude tiers (e.g., GLM 4.7 serves both Sonnet and Opus)
+- **Estimated Effort**: 4.5 days development + 0.5 day testing = 5 days total
+- **CR Reference**: CR-001 (Accepted) - Full details in `.architecture/verification/change-requests/`
