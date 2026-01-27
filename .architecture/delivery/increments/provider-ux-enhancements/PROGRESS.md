@@ -17,16 +17,77 @@
 
 ## Completed Tasks
 
-### Initialization
+### Phase 1: SCOPE
 
 - [x] Create increment folder structure
 - [x] Create SCOPE.md with user story and acceptance criteria
 - [x] Link to Change Request CR-001
 - [x] Update STATUS.md with new increment
-- [x] Create design document with UX mockups
-- [x] Create implementation task list
+- [x] Define user story
+- [x] Define acceptance criteria (4 enhancements)
+- [x] Define scope boundaries (in/out of scope)
+- [x] Identify dependencies
+- [x] Document technical considerations
+
+### Phase 2: DESIGN
+
 - [x] Study existing UI/UX patterns
 - [x] Document component architecture
+- [x] Create design document with UX mockups
+- [x] Create implementation task list
+- [x] Document technical specifications
+- [x] Define color tokens and typography
+- [x] Document accessibility considerations
+- [x] Document responsive design strategy
+- [x] Create testing strategy
+
+### Phase 3: DOC_APPROVAL
+
+- [x] Review all design documentation for completeness
+- [x] Verify alignment with existing patterns
+- [x] Check consistency with existing architecture
+- [x] Verify acceptance criteria are testable
+
+### Phase 4: IMPLEMENT (In Progress)
+
+**Enhancement 1: Setup Wizard** - COMPLETED
+
+- [x] Create provider selection step component
+- [x] Create provider card component
+- [x] Implement API key input with validation
+- [x] Implement test connection functionality
+- [x] Use actual provider icons (no emojis)
+- [x] Write component with proper TypeScript types
+- [x] Mobile responsive design
+
+**Enhancement 2: Model Dropdown Grouping** (In Progress)
+
+- [x] Create task definition
+- [ ] Create GroupedModelDropdown component
+- [ ] Implement provider grouping logic
+- [ ] Add tier badges/labels
+- [ ] Update all existing model dropdowns
+- [ ] Ensure backward compatibility
+- [ ] Write tests for dropdown component
+
+**Enhancement 3: Provider Quick-Switcher** (Not Started)
+
+- [x] Create task definition
+- [ ] Create ProviderQuickSwitcher component
+- [ ] Add to main application header
+- [ ] Implement provider switch state
+- [ ] Persist provider selection
+- [ ] Write tests for switcher
+
+**Enhancement 4: Provider Configuration UI** (Not Started)
+
+- [x] Create task definition
+- [ ] Refactor dialog from api-profiles-section.tsx
+- [ ] Add provider branding to dialog headers
+- [ ] Refine model tier mapping display
+- [ ] Implement test connection endpoint (if needed)
+- [ ] Update settings UI
+- [ ] Write tests
 
 ## Pending Tasks
 
