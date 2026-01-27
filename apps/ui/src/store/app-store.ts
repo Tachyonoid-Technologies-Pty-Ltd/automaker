@@ -755,6 +755,7 @@ export interface AppState {
 
   // Claude-Compatible Providers (new system)
   claudeCompatibleProviders: ClaudeCompatibleProvider[]; // Providers that expose models to dropdowns
+  activeProviderId: string | null; // Currently selected provider ID (null = first enabled provider)
 
   // Claude API Profiles (deprecated - kept for backward compatibility)
   claudeApiProfiles: ClaudeApiProfile[]; // Claude-compatible API endpoint profiles
@@ -1233,6 +1234,7 @@ export interface AppActions {
   deleteClaudeCompatibleProvider: (id: string) => Promise<void>;
   setClaudeCompatibleProviders: (providers: ClaudeCompatibleProvider[]) => Promise<void>;
   toggleClaudeCompatibleProviderEnabled: (id: string) => Promise<void>;
+  setActiveProviderId: (providerId: string | null) => Promise<void>;
 
   // Claude API Profile actions (deprecated - kept for backward compatibility)
   addClaudeApiProfile: (profile: ClaudeApiProfile) => Promise<void>;
@@ -1500,6 +1502,7 @@ const initialState: AppState = {
   promptCustomization: {}, // Empty by default - all prompts use built-in defaults
   eventHooks: [], // No event hooks configured by default
   claudeCompatibleProviders: [], // Claude-compatible providers that expose models
+  activeProviderId: null, // Currently selected provider ID (null = first enabled provider)
   claudeApiProfiles: [], // No Claude API profiles configured by default (deprecated)
   activeClaudeApiProfileId: null, // Use direct Anthropic API by default (deprecated)
   projectAnalysis: null,
@@ -2759,6 +2762,13 @@ export const useAppStore = create<AppState & AppActions>()((set, get) => ({
       ),
     });
     // Sync immediately to persist change
+    const { syncSettingsToServer } = await import('@/hooks/use-settings-migration');
+    await syncSettingsToServer();
+  },
+
+  setActiveProviderId: async (providerId: string | null) => {
+    set({ activeProviderId: providerId });
+    // Sync immediately to persist provider selection
     const { syncSettingsToServer } = await import('@/hooks/use-settings-migration');
     await syncSettingsToServer();
   },

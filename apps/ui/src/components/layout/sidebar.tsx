@@ -22,6 +22,7 @@ import {
   SidebarFooter,
   MobileSidebarToggle,
 } from './sidebar/components';
+import { ProviderSwitcher } from './header';
 import { useIsCompact } from '@/hooks/use-media-query';
 import { PanelLeftClose } from 'lucide-react';
 import { TrashDialog, OnboardingDialog } from './sidebar/dialogs';
@@ -59,6 +60,9 @@ export function Sidebar() {
     moveProjectToTrash,
     specCreatingForProject,
     setSpecCreatingForProject,
+    claudeCompatibleProviders,
+    activeProviderId,
+    setActiveProviderId,
   } = useAppStore();
 
   const isCompact = useIsCompact();
@@ -316,6 +320,17 @@ export function Sidebar() {
             onClose={toggleSidebar}
             onExpand={toggleSidebar}
           />
+
+          <div className={sidebarOpen ? 'px-3 pb-2' : 'px-1 pb-2'}>
+            <ProviderSwitcher
+              providers={claudeCompatibleProviders}
+              currentProviderId={activeProviderId}
+              onProviderChange={setActiveProviderId}
+              onOpenSettings={() => navigate({ to: '/settings/providers' })}
+              onAddProvider={() => navigate({ to: '/settings/providers' })}
+              compact={!sidebarOpen}
+            />
+          </div>
 
           <SidebarNavigation
             currentProject={currentProject}
