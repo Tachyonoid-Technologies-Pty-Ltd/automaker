@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import { createLogger } from '@automaker/utils/logger';
 import { useSetupStore } from '@/store/setup-store';
 import { useAppStore } from '@/store/app-store';
@@ -166,13 +168,39 @@ export function SetupView() {
             )}
 
             {currentStep === 'provider-selection' && (
-              <div className="text-center py-12">
-                <h2 className="text-2xl font-semibold text-foreground mb-2">
-                  Choose Your AI Provider
-                </h2>
-                <p className="text-muted-foreground">
-                  Select a provider to configure for Automaker
-                </p>
+              <div className="space-y-6">
+                <div className="text-center py-12">
+                  <h2 className="text-2xl font-semibold text-foreground mb-2">
+                    Choose Your AI Provider
+                  </h2>
+                  <p className="text-muted-foreground">
+                    Select a provider to configure for Automaker
+                  </p>
+                </div>
+
+                {/* Navigation Buttons */}
+                <div className="flex items-center justify-between gap-4">
+                  <Button
+                    variant="ghost"
+                    onClick={() => handleBack('provider-selection')}
+                    className="gap-2"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                    Back
+                  </Button>
+                  <div className="flex items-center gap-3">
+                    <Button
+                      variant="ghost"
+                      onClick={handleProviderSelectionSkip}
+                      className="text-muted-foreground hover:text-foreground"
+                    >
+                      Skip for now
+                    </Button>
+                    <Button onClick={() => setShowProviderSelection(true)}>
+                      Open Provider Selection
+                    </Button>
+                  </div>
+                </div>
               </div>
             )}
 
