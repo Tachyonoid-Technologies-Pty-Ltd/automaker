@@ -114,6 +114,7 @@ export function SetupView() {
 
   // Provider selection handlers
   const [showProviderSelection, setShowProviderSelection] = useState(false);
+  const [providerConfigured, setProviderConfigured] = useState(false);
 
   // Auto-open provider selection when step is reached
   useEffect(() => {
@@ -125,8 +126,11 @@ export function SetupView() {
   const handleProviderSelectionNext = (provider: ClaudeCompatibleProvider) => {
     logger.debug('[Setup Flow] Provider selected:', provider.name);
     addClaudeCompatibleProvider(provider);
+    setProviderConfigured(true);
     setShowProviderSelection(false);
-    handleNext('provider-selection');
+    // Skip the old providers setup step since we configured a provider
+    logger.debug('[Setup Flow] Skipping providers step, going to github');
+    setCurrentStep('github');
   };
 
   const handleProviderSelectionBack = () => {
@@ -136,9 +140,11 @@ export function SetupView() {
   };
 
   const handleProviderSelectionSkip = () => {
-    logger.debug('[Setup Flow] Provider selection skipped');
+    logger.debug('[Setup Flow] Provider selection skipped - will show old providers step');
+    setProviderConfigured(false);
     setShowProviderSelection(false);
-    handleNext('provider-selection');
+    // Go to the old providers setup step
+    setCurrentStep('providers');
   };
 
   return (
