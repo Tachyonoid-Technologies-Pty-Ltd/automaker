@@ -199,6 +199,7 @@ export function ProviderSelectionStep({
       <DialogContent
         className="max-w-3xl max-h-[90vh] overflow-y-auto bg-popover/95 backdrop-blur-xl"
         showCloseButton={false}
+        data-testid="provider-selection-step"
       >
         <DialogHeader>
           <DialogTitle className="text-2xl">
@@ -225,6 +226,7 @@ export function ProviderSelectionStep({
                     key={template.id}
                     type="button"
                     onClick={() => handleProviderSelect(template.id)}
+                    data-testid={`provider-card-${template.id}`}
                     className={cn(
                       'relative p-6 rounded-xl border text-left transition-all',
                       'hover:border-border hover:bg-accent/50',
@@ -317,6 +319,7 @@ export function ProviderSelectionStep({
               <div className="relative">
                 <Input
                   id="setup-api-key"
+                  data-testid="provider-api-key-input"
                   type={showApiKey ? 'text' : 'password'}
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
@@ -385,6 +388,7 @@ export function ProviderSelectionStep({
                 onClick={handleTestConnection}
                 disabled={!apiKey || isTesting}
                 className="w-full"
+                data-testid="provider-test-connection-button"
               >
                 {isTesting ? (
                   <>
@@ -408,6 +412,7 @@ export function ProviderSelectionStep({
               {/* Test Result Message */}
               {testResult && (
                 <div
+                  data-testid={`provider-test-result-${testResult.success ? 'success' : 'error'}`}
                   className={cn(
                     'flex items-start gap-2 p-3 rounded-lg text-sm',
                     testResult.success
@@ -430,7 +435,12 @@ export function ProviderSelectionStep({
         <DialogFooter className="gap-2">
           {/* Back Button */}
           {currentStep === 'configuration' && (
-            <Button type="button" variant="ghost" onClick={handleBack}>
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={handleBack}
+              data-testid="provider-back-button"
+            >
               Back
             </Button>
           )}
@@ -442,6 +452,7 @@ export function ProviderSelectionStep({
               variant="ghost"
               onClick={onSkip}
               className="text-muted-foreground hover:text-foreground"
+              data-testid="provider-skip-button"
             >
               Skip for now
             </Button>
@@ -449,7 +460,12 @@ export function ProviderSelectionStep({
 
           {/* Continue Button */}
           {currentStep === 'configuration' && (
-            <Button type="button" onClick={handleContinue} disabled={!isFormValid || isTesting}>
+            <Button
+              type="button"
+              onClick={handleContinue}
+              disabled={!isFormValid || isTesting}
+              data-testid="provider-continue-button"
+            >
               Continue
             </Button>
           )}

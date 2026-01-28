@@ -95,6 +95,7 @@ export function ProviderSwitcher({
           variant="ghost"
           size="sm"
           className={cn('gap-2 hover:bg-accent', compact && 'px-2')}
+          data-testid="provider-switcher-trigger"
         >
           <ProviderIcon className="w-4 h-4" />
           {!compact && (
@@ -121,6 +122,7 @@ export function ProviderSwitcher({
               key={provider.id}
               onClick={() => handleProviderSelect(provider.id)}
               className={cn('flex items-center gap-3 cursor-pointer', isActive && 'bg-accent')}
+              data-testid={`provider-switcher-item-${provider.id}`}
             >
               <div
                 className={cn(
@@ -150,6 +152,7 @@ export function ProviderSwitcher({
             setIsOpen(false);
           }}
           className="cursor-pointer"
+          data-testid="provider-switcher-add-provider"
         >
           <Plus className="w-4 h-4 mr-2" />
           Add Provider
@@ -162,6 +165,7 @@ export function ProviderSwitcher({
             setIsOpen(false);
           }}
           className="cursor-pointer"
+          data-testid="provider-switcher-settings"
         >
           <Settings2 className="w-4 h-4 mr-2" />
           Provider Settings
