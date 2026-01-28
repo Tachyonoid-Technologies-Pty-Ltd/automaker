@@ -3,14 +3,10 @@
  */
 
 import type { Request, Response } from 'express';
-import { exec } from 'child_process';
-import { promisify } from 'util';
 import path from 'path';
 import * as secureFs from '../../../lib/secure-fs.js';
-import { getErrorMessage, logError } from '../common.js';
+import { getErrorMessage, logError, execGitCommand, isValidGitFilePath } from '../common.js';
 import { generateSyntheticDiffForNewFile } from '../../common.js';
-
-const execAsync = promisify(exec);
 
 export function createFileDiffHandler() {
   return async (req: Request, res: Response): Promise<void> => {
@@ -30,6 +26,15 @@ export function createFileDiffHandler() {
         return;
       }
 
+      // Validate file path to prevent command injection
+      if (!isValidGitFilePath(filePath)) {
+        res.status(400).json({
+          success: false,
+          error: 'Invalid file path: contains unsafe characters',
+        });
+        return;
+      }
+
       // If worktrees aren't enabled, don't probe .worktrees at all.
       if (useWorktrees === false) {
         res.json({ success: true, diff: '', filePath });
@@ -45,10 +50,11 @@ export function createFileDiffHandler() {
       try {
         await secureFs.access(worktreePath);
 
-        // First check if the file is untracked
-        const { stdout: status } = await execAsync(`git status --porcelain -- "${filePath}"`, {
-          cwd: worktreePath,
-        });
+        // First check if the file is untracked using safe array-based execution
+        const status = await execGitCommand(
+          ['status', '--porcelain', '--', filePath],
+          worktreePath
+        );
 
         const isUntracked = status.trim().startsWith('??');
 
@@ -57,12 +63,8 @@ export function createFileDiffHandler() {
           // Generate synthetic diff for untracked file
           diff = await generateSyntheticDiffForNewFile(worktreePath, filePath);
         } else {
-          // Use regular git diff for tracked files
-          const result = await execAsync(`git diff HEAD -- "${filePath}"`, {
-            cwd: worktreePath,
-            maxBuffer: 10 * 1024 * 1024,
-          });
-          diff = result.stdout;
+          // Use regular git diff for tracked files with safe array-based execution
+          diff = await execGitCommand(['diff', 'HEAD', '--', filePath], worktreePath);
         }
 
         res.json({ success: true, diff, filePath });

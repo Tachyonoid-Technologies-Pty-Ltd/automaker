@@ -8,12 +8,9 @@
  */
 
 import type { Request, Response } from 'express';
-import { exec } from 'child_process';
-import { promisify } from 'util';
 import { getErrorMessage, logError, isValidBranchName, execGitCommand } from '../common.js';
 import { createLogger } from '@automaker/utils';
 
-const execAsync = promisify(exec);
 const logger = createLogger('Worktree');
 
 export function createMergeHandler() {
@@ -35,12 +32,29 @@ export function createMergeHandler() {
         return;
       }
 
+      // Validate branch names to prevent command injection
+      if (!isValidBranchName(branchName)) {
+        res.status(400).json({
+          success: false,
+          error: 'Invalid branch name: contains unsafe characters',
+        });
+        return;
+      }
+
       // Determine the target branch (default to 'main')
       const mergeTo = targetBranch || 'main';
 
+      if (!isValidBranchName(mergeTo)) {
+        res.status(400).json({
+          success: false,
+          error: 'Invalid target branch name: contains unsafe characters',
+        });
+        return;
+      }
+
       // Validate source branch exists
       try {
-        await execAsync(`git rev-parse --verify ${branchName}`, { cwd: projectPath });
+        await execGitCommand(['rev-parse', '--verify', branchName], projectPath);
       } catch {
         res.status(400).json({
           success: false,
@@ -51,7 +65,7 @@ export function createMergeHandler() {
 
       // Validate target branch exists
       try {
-        await execAsync(`git rev-parse --verify ${mergeTo}`, { cwd: projectPath });
+        await execGitCommand(['rev-parse', '--verify', mergeTo], projectPath);
       } catch {
         res.status(400).json({
           success: false,
@@ -60,13 +74,14 @@ export function createMergeHandler() {
         return;
       }
 
-      // Merge the feature branch into the target branch
-      const mergeCmd = options?.squash
-        ? `git merge --squash ${branchName}`
-        : `git merge ${branchName} -m "${options?.message || `Merge ${branchName} into ${mergeTo}`}"`;
+      // Merge the feature branch into the target branch using safe array-based execution
+      const mergeMessage = options?.message || `Merge ${branchName} into ${mergeTo}`;
+      const mergeArgs = options?.squash
+        ? ['merge', '--squash', branchName]
+        : ['merge', branchName, '-m', mergeMessage];
 
       try {
-        await execAsync(mergeCmd, { cwd: projectPath });
+        await execGitCommand(mergeArgs, projectPath);
       } catch (mergeError: unknown) {
         // Check if this is a merge conflict
         const err = mergeError as { stdout?: string; stderr?: string; message?: string };
@@ -90,9 +105,8 @@ export function createMergeHandler() {
 
       // If squash merge, need to commit
       if (options?.squash) {
-        await execAsync(`git commit -m "${options?.message || `Merge ${branchName} (squash)`}"`, {
-          cwd: projectPath,
-        });
+        const commitMessage = options?.message || `Merge ${branchName} (squash)`;
+        await execGitCommand(['commit', '-m', commitMessage], projectPath);
       }
 
       // Optionally delete the worktree and branch after merging

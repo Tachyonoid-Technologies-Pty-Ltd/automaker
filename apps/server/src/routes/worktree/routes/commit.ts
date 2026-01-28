@@ -6,11 +6,7 @@
  */
 
 import type { Request, Response } from 'express';
-import { exec } from 'child_process';
-import { promisify } from 'util';
-import { getErrorMessage, logError } from '../common.js';
-
-const execAsync = promisify(exec);
+import { getErrorMessage, logError, execGitCommand } from '../common.js';
 
 export function createCommitHandler() {
   return async (req: Request, res: Response): Promise<void> => {
@@ -29,9 +25,7 @@ export function createCommitHandler() {
       }
 
       // Check for uncommitted changes
-      const { stdout: status } = await execAsync('git status --porcelain', {
-        cwd: worktreePath,
-      });
+      const status = await execGitCommand(['status', '--porcelain'], worktreePath);
 
       if (!status.trim()) {
         res.json({
@@ -45,23 +39,20 @@ export function createCommitHandler() {
       }
 
       // Stage all changes
-      await execAsync('git add -A', { cwd: worktreePath });
+      await execGitCommand(['add', '-A'], worktreePath);
 
-      // Create commit
-      await execAsync(`git commit -m "${message.replace(/"/g, '\\"')}"`, {
-        cwd: worktreePath,
-      });
+      // Create commit - using -m flag with message as separate argument prevents injection
+      await execGitCommand(['commit', '-m', message], worktreePath);
 
       // Get commit hash
-      const { stdout: hashOutput } = await execAsync('git rev-parse HEAD', {
-        cwd: worktreePath,
-      });
+      const hashOutput = await execGitCommand(['rev-parse', 'HEAD'], worktreePath);
       const commitHash = hashOutput.trim().substring(0, 8);
 
       // Get branch name
-      const { stdout: branchOutput } = await execAsync('git rev-parse --abbrev-ref HEAD', {
-        cwd: worktreePath,
-      });
+      const branchOutput = await execGitCommand(
+        ['rev-parse', '--abbrev-ref', 'HEAD'],
+        worktreePath
+      );
       const branchName = branchOutput.trim();
 
       res.json({

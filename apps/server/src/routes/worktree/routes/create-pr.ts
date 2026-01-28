@@ -10,6 +10,7 @@ import {
   execEnv,
   isValidBranchName,
   isGhCliAvailable,
+  execGitCommand,
 } from '../common.js';
 import { updateWorktreePRInfo } from '../../../lib/worktree-metadata.js';
 import { createLogger } from '@automaker/utils';
@@ -43,11 +44,11 @@ export function createCreatePRHandler() {
       // For worktrees, projectPath is needed to store metadata in the main project's .automaker folder
       const effectiveProjectPath = projectPath || worktreePath;
 
-      // Get current branch name
-      const { stdout: branchOutput } = await execAsync('git rev-parse --abbrev-ref HEAD', {
-        cwd: worktreePath,
-        env: execEnv,
-      });
+      // Get current branch name using safe execution
+      const branchOutput = await execGitCommand(
+        ['rev-parse', '--abbrev-ref', 'HEAD'],
+        worktreePath
+      );
       const branchName = branchOutput.trim();
 
       // Validate branch name for security
@@ -59,12 +60,18 @@ export function createCreatePRHandler() {
         return;
       }
 
-      // Check for uncommitted changes
+      // Validate baseBranch if provided
+      if (baseBranch && !isValidBranchName(baseBranch)) {
+        res.status(400).json({
+          success: false,
+          error: 'Invalid base branch name contains unsafe characters',
+        });
+        return;
+      }
+
+      // Check for uncommitted changes using safe execution
       logger.debug(`Checking for uncommitted changes in: ${worktreePath}`);
-      const { stdout: status } = await execAsync('git status --porcelain', {
-        cwd: worktreePath,
-        env: execEnv,
-      });
+      const status = await execGitCommand(['status', '--porcelain'], worktreePath);
       const hasChanges = status.trim().length > 0;
       logger.debug(`Has uncommitted changes: ${hasChanges}`);
       if (hasChanges) {
@@ -78,22 +85,16 @@ export function createCreatePRHandler() {
         logger.debug(`Committing changes with message: ${message}`);
 
         try {
-          // Stage all changes
+          // Stage all changes using safe execution
           logger.debug(`Running: git add -A`);
-          await execAsync('git add -A', { cwd: worktreePath, env: execEnv });
+          await execGitCommand(['add', '-A'], worktreePath);
 
-          // Create commit
+          // Create commit using safe execution - message passed as separate argument
           logger.debug(`Running: git commit`);
-          await execAsync(`git commit -m "${message.replace(/"/g, '\\"')}"`, {
-            cwd: worktreePath,
-            env: execEnv,
-          });
+          await execGitCommand(['commit', '-m', message], worktreePath);
 
-          // Get commit hash
-          const { stdout: hashOutput } = await execAsync('git rev-parse HEAD', {
-            cwd: worktreePath,
-            env: execEnv,
-          });
+          // Get commit hash using safe execution
+          const hashOutput = await execGitCommand(['rev-parse', 'HEAD'], worktreePath);
           commitHash = hashOutput.trim().substring(0, 8);
           logger.info(`Commit successful: ${commitHash}`);
         } catch (commitErr: unknown) {
@@ -110,20 +111,14 @@ export function createCreatePRHandler() {
         }
       }
 
-      // Push the branch to remote
+      // Push the branch to remote using safe execution
       let pushError: string | null = null;
       try {
-        await execAsync(`git push -u origin ${branchName}`, {
-          cwd: worktreePath,
-          env: execEnv,
-        });
+        await execGitCommand(['push', '-u', 'origin', branchName], worktreePath);
       } catch (error: unknown) {
         // If push fails, try with --set-upstream
         try {
-          await execAsync(`git push --set-upstream origin ${branchName}`, {
-            cwd: worktreePath,
-            env: execEnv,
-          });
+          await execGitCommand(['push', '--set-upstream', 'origin', branchName], worktreePath);
         } catch (error2: unknown) {
           // Capture push error for reporting
           const err = error2 as { stderr?: string; message?: string };
@@ -291,27 +286,43 @@ export function createCreatePRHandler() {
         // Only create a new PR if one doesn't already exist
         if (!prUrl) {
           try {
-            // Build gh pr create command
-            let prCmd = `gh pr create --base "${base}"`;
+            // Build gh pr create command using array-based args to prevent injection
+            const ghArgs = ['pr', 'create', '--base', base];
 
             // If this is a fork (has upstream remote), specify the repo and head
             if (upstreamRepo && originOwner) {
               // For forks: --repo specifies where to create PR, --head specifies source
-              prCmd += ` --repo "${upstreamRepo}" --head "${originOwner}:${branchName}"`;
+              ghArgs.push('--repo', upstreamRepo, '--head', `${originOwner}:${branchName}`);
             } else {
               // Not a fork, just specify the head branch
-              prCmd += ` --head "${branchName}"`;
+              ghArgs.push('--head', branchName);
             }
 
-            prCmd += ` --title "${title.replace(/"/g, '\\"')}" --body "${body.replace(/"/g, '\\"')}" ${draftFlag}`;
-            prCmd = prCmd.trim();
+            // Add title and body as separate arguments (safe - not interpolated into shell)
+            ghArgs.push('--title', title, '--body', body);
 
-            logger.debug(`Creating PR with command: ${prCmd}`);
-            const { stdout: prOutput } = await execAsync(prCmd, {
+            if (draft) {
+              ghArgs.push('--draft');
+            }
+
+            logger.debug(`Creating PR with gh args: ${JSON.stringify(ghArgs)}`);
+
+            // Use spawnProcess for safe execution
+            const { spawnProcess } = await import('@automaker/platform');
+            const result = await spawnProcess({
+              command: 'gh',
+              args: ghArgs,
               cwd: worktreePath,
               env: execEnv,
             });
-            prUrl = prOutput.trim();
+
+            if (result.exitCode !== 0) {
+              throw new Error(
+                result.stderr || `gh pr create failed with exit code ${result.exitCode}`
+              );
+            }
+
+            prUrl = result.stdout.trim();
             logger.info(`PR created: ${prUrl}`);
 
             // Extract PR number and store metadata for newly created PR

@@ -108,7 +108,30 @@ export const execEnv = {
  * We also reject shell metacharacters for safety.
  */
 export function isValidBranchName(name: string): boolean {
+  if (!name || typeof name !== 'string') return false;
   return /^[a-zA-Z0-9._\-/]+$/.test(name) && name.length < MAX_BRANCH_NAME_LENGTH;
+}
+
+/**
+ * Validate remote name to prevent command injection.
+ * Git remote names are typically simple identifiers like 'origin' or 'upstream'.
+ */
+export function isValidRemoteName(name: string): boolean {
+  if (!name || typeof name !== 'string') return false;
+  // Remote names should be simple alphanumeric with optional hyphens/underscores
+  return /^[a-zA-Z0-9_-]+$/.test(name) && name.length <= 64;
+}
+
+/**
+ * Validate file path for use in git commands.
+ * Rejects paths with shell metacharacters that could cause injection.
+ */
+export function isValidGitFilePath(filePath: string): boolean {
+  if (!filePath || typeof filePath !== 'string') return false;
+  // Reject shell metacharacters: $, `, ", ', ;, &, |, <, >, (, ), {, }, newlines
+  // Allow typical path chars: alphanumeric, /, \, ., -, _, space (for Windows paths)
+  const dangerous = /[$`"';|&<>(){}[\]\n\r]/;
+  return !dangerous.test(filePath) && filePath.length <= 4096;
 }
 
 /**

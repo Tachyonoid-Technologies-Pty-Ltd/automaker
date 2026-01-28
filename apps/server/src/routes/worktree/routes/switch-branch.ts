@@ -10,11 +10,7 @@
  */
 
 import type { Request, Response } from 'express';
-import { exec } from 'child_process';
-import { promisify } from 'util';
-import { getErrorMessage, logError } from '../common.js';
-
-const execAsync = promisify(exec);
+import { getErrorMessage, logError, execGitCommand, isValidBranchName } from '../common.js';
 
 /**
  * Check if there are uncommitted changes in the working directory
@@ -22,7 +18,7 @@ const execAsync = promisify(exec);
  */
 async function hasUncommittedChanges(cwd: string): Promise<boolean> {
   try {
-    const { stdout } = await execAsync('git status --porcelain', { cwd });
+    const stdout = await execGitCommand(['status', '--porcelain'], cwd);
     const lines = stdout
       .trim()
       .split('\n')
@@ -44,7 +40,7 @@ async function hasUncommittedChanges(cwd: string): Promise<boolean> {
  */
 async function getChangesSummary(cwd: string): Promise<string> {
   try {
-    const { stdout } = await execAsync('git status --short', { cwd });
+    const stdout = await execGitCommand(['status', '--short'], cwd);
     const lines = stdout
       .trim()
       .split('\n')
@@ -86,10 +82,20 @@ export function createSwitchBranchHandler() {
         return;
       }
 
+      // Validate branch name to prevent command injection
+      if (!isValidBranchName(branchName)) {
+        res.status(400).json({
+          success: false,
+          error: 'Branch name contains invalid characters',
+        });
+        return;
+      }
+
       // Get current branch
-      const { stdout: currentBranchOutput } = await execAsync('git rev-parse --abbrev-ref HEAD', {
-        cwd: worktreePath,
-      });
+      const currentBranchOutput = await execGitCommand(
+        ['rev-parse', '--abbrev-ref', 'HEAD'],
+        worktreePath
+      );
       const previousBranch = currentBranchOutput.trim();
 
       if (previousBranch === branchName) {
@@ -106,9 +112,7 @@ export function createSwitchBranchHandler() {
 
       // Check if branch exists
       try {
-        await execAsync(`git rev-parse --verify ${branchName}`, {
-          cwd: worktreePath,
-        });
+        await execGitCommand(['rev-parse', '--verify', branchName], worktreePath);
       } catch {
         res.status(400).json({
           success: false,
@@ -129,7 +133,7 @@ export function createSwitchBranchHandler() {
       }
 
       // Switch to the target branch
-      await execAsync(`git checkout "${branchName}"`, { cwd: worktreePath });
+      await execGitCommand(['checkout', branchName], worktreePath);
 
       res.json({
         success: true,

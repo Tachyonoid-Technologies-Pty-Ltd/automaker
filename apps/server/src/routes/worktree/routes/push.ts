@@ -6,11 +6,13 @@
  */
 
 import type { Request, Response } from 'express';
-import { exec } from 'child_process';
-import { promisify } from 'util';
-import { getErrorMessage, logError } from '../common.js';
-
-const execAsync = promisify(exec);
+import {
+  getErrorMessage,
+  logError,
+  execGitCommand,
+  isValidBranchName,
+  isValidRemoteName,
+} from '../common.js';
 
 export function createPushHandler() {
   return async (req: Request, res: Response): Promise<void> => {
@@ -30,25 +32,48 @@ export function createPushHandler() {
       }
 
       // Get branch name
-      const { stdout: branchOutput } = await execAsync('git rev-parse --abbrev-ref HEAD', {
-        cwd: worktreePath,
-      });
+      const branchOutput = await execGitCommand(
+        ['rev-parse', '--abbrev-ref', 'HEAD'],
+        worktreePath
+      );
       const branchName = branchOutput.trim();
+
+      // Validate branch name (should always be valid from git, but check anyway)
+      if (!isValidBranchName(branchName)) {
+        res.status(400).json({
+          success: false,
+          error: 'Invalid branch name detected',
+        });
+        return;
+      }
 
       // Use specified remote or default to 'origin'
       const targetRemote = remote || 'origin';
 
-      // Push the branch
-      const forceFlag = force ? '--force' : '';
-      try {
-        await execAsync(`git push -u ${targetRemote} ${branchName} ${forceFlag}`, {
-          cwd: worktreePath,
+      // Validate remote name to prevent injection
+      if (!isValidRemoteName(targetRemote)) {
+        res.status(400).json({
+          success: false,
+          error: 'Invalid remote name: contains unsafe characters',
         });
+        return;
+      }
+
+      // Build push args safely as array
+      const pushArgs = ['push', '-u', targetRemote, branchName];
+      if (force) {
+        pushArgs.push('--force');
+      }
+
+      try {
+        await execGitCommand(pushArgs, worktreePath);
       } catch {
         // Try setting upstream
-        await execAsync(`git push --set-upstream ${targetRemote} ${branchName} ${forceFlag}`, {
-          cwd: worktreePath,
-        });
+        const upstreamArgs = ['push', '--set-upstream', targetRemote, branchName];
+        if (force) {
+          upstreamArgs.push('--force');
+        }
+        await execGitCommand(upstreamArgs, worktreePath);
       }
 
       res.json({

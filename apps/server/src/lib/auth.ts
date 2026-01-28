@@ -382,8 +382,9 @@ function checkAuthentication(
  * 5. Session cookie (for web mode)
  */
 export function authMiddleware(req: Request, res: Response, next: NextFunction): void {
-  // Allow disabling auth for local/trusted networks
-  if (isEnvTrue(process.env.AUTOMAKER_DISABLE_AUTH)) {
+  // Allow disabling auth for local/trusted networks (development only)
+  // Security: This bypass is blocked in production to prevent accidental exposure
+  if (isEnvTrue(process.env.AUTOMAKER_DISABLE_AUTH) && process.env.NODE_ENV !== 'production') {
     next();
     return;
   }
@@ -433,7 +434,9 @@ export function isAuthEnabled(): boolean {
  * Get authentication status for health endpoint
  */
 export function getAuthStatus(): { enabled: boolean; method: string } {
-  const disabled = isEnvTrue(process.env.AUTOMAKER_DISABLE_AUTH);
+  // Security: Auth bypass only works in non-production
+  const disabled =
+    isEnvTrue(process.env.AUTOMAKER_DISABLE_AUTH) && process.env.NODE_ENV !== 'production';
   return {
     enabled: !disabled,
     method: disabled ? 'disabled' : 'api_key_or_session',
@@ -444,7 +447,10 @@ export function getAuthStatus(): { enabled: boolean; method: string } {
  * Check if a request is authenticated (for status endpoint)
  */
 export function isRequestAuthenticated(req: Request): boolean {
-  if (isEnvTrue(process.env.AUTOMAKER_DISABLE_AUTH)) return true;
+  // Security: Auth bypass blocked in production
+  if (isEnvTrue(process.env.AUTOMAKER_DISABLE_AUTH) && process.env.NODE_ENV !== 'production') {
+    return true;
+  }
   const result = checkAuthentication(
     req.headers as Record<string, string | string[] | undefined>,
     req.query as Record<string, string | undefined>,
@@ -462,6 +468,9 @@ export function checkRawAuthentication(
   query: Record<string, string | undefined>,
   cookies: Record<string, string | undefined>
 ): boolean {
-  if (isEnvTrue(process.env.AUTOMAKER_DISABLE_AUTH)) return true;
+  // Security: Auth bypass blocked in production
+  if (isEnvTrue(process.env.AUTOMAKER_DISABLE_AUTH) && process.env.NODE_ENV !== 'production') {
+    return true;
+  }
   return checkAuthentication(headers, query, cookies).authenticated;
 }

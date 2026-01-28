@@ -6,11 +6,7 @@
  */
 
 import type { Request, Response } from 'express';
-import { exec } from 'child_process';
-import { promisify } from 'util';
-import { getErrorMessage, logError } from '../common.js';
-
-const execAsync = promisify(exec);
+import { getErrorMessage, logError, execGitCommand, isValidBranchName } from '../common.js';
 
 export function createPullHandler() {
   return async (req: Request, res: Response): Promise<void> => {
@@ -28,18 +24,26 @@ export function createPullHandler() {
       }
 
       // Get current branch name
-      const { stdout: branchOutput } = await execAsync('git rev-parse --abbrev-ref HEAD', {
-        cwd: worktreePath,
-      });
+      const branchOutput = await execGitCommand(
+        ['rev-parse', '--abbrev-ref', 'HEAD'],
+        worktreePath
+      );
       const branchName = branchOutput.trim();
 
+      // Validate branch name (should always be valid from git, but check anyway)
+      if (!isValidBranchName(branchName)) {
+        res.status(400).json({
+          success: false,
+          error: 'Invalid branch name detected',
+        });
+        return;
+      }
+
       // Fetch latest from remote
-      await execAsync('git fetch origin', { cwd: worktreePath });
+      await execGitCommand(['fetch', 'origin'], worktreePath);
 
       // Check if there are local changes that would be overwritten
-      const { stdout: status } = await execAsync('git status --porcelain', {
-        cwd: worktreePath,
-      });
+      const status = await execGitCommand(['status', '--porcelain'], worktreePath);
       const hasLocalChanges = status.trim().length > 0;
 
       if (hasLocalChanges) {
@@ -52,9 +56,7 @@ export function createPullHandler() {
 
       // Pull latest changes
       try {
-        const { stdout: pullOutput } = await execAsync(`git pull origin ${branchName}`, {
-          cwd: worktreePath,
-        });
+        const pullOutput = await execGitCommand(['pull', 'origin', branchName], worktreePath);
 
         // Check if we pulled any changes
         const alreadyUpToDate = pullOutput.includes('Already up to date');
