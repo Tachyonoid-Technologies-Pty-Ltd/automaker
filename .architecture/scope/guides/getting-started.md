@@ -165,11 +165,13 @@ Click "New Feature" or press `Ctrl/Cmd+N`
 ### 3. Fill Feature Form
 
 **Title** (optional):
+
 ```
 Add user authentication
 ```
 
 **Description** (required):
+
 ```markdown
 Implement JWT-based authentication with the following:
 
@@ -180,6 +182,7 @@ Implement JWT-based authentication with the following:
 - Refresh token mechanism
 
 Acceptance Criteria:
+
 - Users can register with email/password
 - Users can login and receive JWT token
 - Protected routes require valid token
@@ -188,12 +191,14 @@ Acceptance Criteria:
 ```
 
 **Configuration**:
+
 - Model: Sonnet (recommended)
 - Planning Mode: spec (generates plan before coding)
 - Require Plan Approval: ✓ (review before execution)
 - Thinking Level: medium (extended reasoning)
 
 **Attachments** (optional):
+
 - Drag-drop screenshots, diagrams, or reference files
 
 ### 4. Create Feature
@@ -224,12 +229,14 @@ Or right-click → "Move to In Progress"
 ### 3. Review Plan (If Approval Required)
 
 **Plan appears with**:
+
 - Task breakdown
 - Implementation approach
 - Files to modify
 - Estimated complexity
 
 **Options**:
+
 - **Approve**: Agent proceeds with implementation
 - **Reject**: Feature moves back to Backlog
 - **Send Instructions**: Provide feedback, regenerate plan
@@ -237,6 +244,7 @@ Or right-click → "Move to In Progress"
 ### 4. Implementation (Automatic)
 
 Agent executes plan:
+
 - Reads relevant files
 - Analyzes existing code
 - Writes new code / modifies existing
@@ -244,6 +252,7 @@ Agent executes plan:
 - Generates summary
 
 **Monitor Progress**:
+
 - Real-time updates in feature card
 - Tool use indicators ("Reading file: src/auth.ts")
 - Terminal output (optional)
@@ -253,18 +262,20 @@ Agent executes plan:
 Feature moves to **Waiting Approval** column
 
 **View Tabs**:
+
 - **Output**: Agent's execution log
 - **Diff**: Git changes (file by file)
 - **Tests**: Test results (if run)
 - **Summary**: Agent's summary
 
 **Review Code**:
+
 ```bash
 # Navigate to worktree
 cd .automaker/worktrees/{featureId}
 
 # View changes
-git diff main
+git diff master
 
 # Run tests
 npm test
@@ -276,16 +287,19 @@ npm run dev
 ### 6. Approve or Request Changes
 
 **Option A: Approve**
+
 - Click "Approve"
 - Feature moves to **Verified** column
 
 **Option B: Request Changes**
+
 - Click "Request Changes"
 - Provide feedback
 - Feature returns to **In Progress**
 - Agent iterates on changes
 
 **Option C: Reject**
+
 - Click "Reject"
 - Feature returns to **Backlog**
 
@@ -293,20 +307,23 @@ npm run dev
 
 From **Verified** column:
 
-**Option A: Merge to Main**
+**Option A: Merge to Development**
+
 ```bash
-git checkout main
+git checkout development
 git merge feature/{featureId}
 git worktree remove .automaker/worktrees/{featureId}
 ```
 
 **Option B: Create Pull Request**
+
 - Click "Create PR"
 - Review PR details
 - Click "Create"
 - System uses `gh` CLI
 
 **Option C: Manual Integration**
+
 - Use terminal for custom operations
 - Keep worktree for further work
 
@@ -355,6 +372,7 @@ git worktree remove .automaker/worktrees/{featureId}
 **Symptom**: "Invalid API key" or "Unauthorized"
 
 **Solution**:
+
 1. Verify API key is correct
 2. Check `DATA_DIR/credentials.json`
 3. Or set `ANTHROPIC_API_KEY` environment variable
@@ -365,6 +383,7 @@ git worktree remove .automaker/worktrees/{featureId}
 **Symptom**: "Failed to create worktree"
 
 **Solution**:
+
 1. Ensure project is a git repository: `git status`
 2. Commit or stash uncommitted changes
 3. Check disk space for worktree
@@ -375,6 +394,7 @@ git worktree remove .automaker/worktrees/{featureId}
 **Symptom**: Feature shows "running" but no progress
 
 **Solution**:
+
 1. Check server logs for errors
 2. Verify API key has quota remaining
 3. Stop and restart feature execution
@@ -385,12 +405,14 @@ git worktree remove .automaker/worktrees/{featureId}
 **Symptom**: "Port 3008 already in use"
 
 **Solution**:
+
 ```bash
 # Change port via environment variable
 PORT=3009 npm run dev:web
 ```
 
 Or kill process using port:
+
 ```bash
 # macOS/Linux
 lsof -ti:3008 | xargs kill -9

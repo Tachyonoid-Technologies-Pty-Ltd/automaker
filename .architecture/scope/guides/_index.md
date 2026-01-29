@@ -10,19 +10,20 @@ Comprehensive guides for using Automaker effectively, from initial setup to adva
 
 ## Contents
 
-| Guide | Description | Audience |
-|-------|-------------|----------|
-| [getting-started.md](getting-started.md) | Installation, setup, and first feature | New users |
-| [planning-modes.md](planning-modes.md) | Understanding skip, lite, spec, full modes | All users |
-| [best-practices.md](best-practices.md) | Feature descriptions, context files, workflow tips | All users |
-| [deployment.md](deployment.md) | Web, Electron, Docker deployment options | DevOps, advanced users |
-| [troubleshooting.md](troubleshooting.md) | Common issues and solutions | All users |
+| Guide                                    | Description                                        | Audience               |
+| ---------------------------------------- | -------------------------------------------------- | ---------------------- |
+| [getting-started.md](getting-started.md) | Installation, setup, and first feature             | New users              |
+| [planning-modes.md](planning-modes.md)   | Understanding skip, lite, spec, full modes         | All users              |
+| [best-practices.md](best-practices.md)   | Feature descriptions, context files, workflow tips | All users              |
+| [deployment.md](deployment.md)           | Web, Electron, Docker deployment options           | DevOps, advanced users |
+| [troubleshooting.md](troubleshooting.md) | Common issues and solutions                        | All users              |
 
 ## Quick Navigation
 
 ### For New Users
 
 Start here:
+
 1. [Getting Started](getting-started.md) - Setup and first feature
 2. [Planning Modes](planning-modes.md) - Choose the right mode
 3. [Best Practices](best-practices.md) - Write effective features
@@ -30,6 +31,7 @@ Start here:
 ### For Experienced Users
 
 Advanced topics:
+
 - [Best Practices - Model Selection](best-practices.md#model-selection) - Choosing Haiku/Sonnet/Opus
 - [Best Practices - Dependency Management](best-practices.md#dependency-management) - Feature dependencies
 - [Planning Modes - Full Mode](planning-modes.md#full-mode) - Multi-agent execution
@@ -37,6 +39,7 @@ Advanced topics:
 ### For Administrators
 
 Deployment and operations:
+
 - [Deployment Guide](deployment.md) - Production deployment
 - [Troubleshooting](troubleshooting.md) - Diagnostic procedures
 
@@ -45,16 +48,18 @@ Deployment and operations:
 ### Getting Started
 
 **Covers**:
+
 - Prerequisites and installation
 - First-time setup and authentication
 - Creating first project
 - Creating and executing first feature
 - Reviewing and approving changes
-- Merging to main branch
+- Merging to development branch
 
 **Time to Complete**: ~30 minutes
 
 **Outcomes**:
+
 - Automaker installed and running
 - First feature successfully executed
 - Understanding of basic workflow
@@ -62,6 +67,7 @@ Deployment and operations:
 ### Planning Modes
 
 **Covers**:
+
 - Four planning modes: skip, lite, spec, full
 - When to use each mode
 - Plan approval workflow
@@ -71,6 +77,7 @@ Deployment and operations:
 **Time to Read**: ~15 minutes
 
 **Key Takeaways**:
+
 - Skip: Simple, well-defined tasks
 - Lite: Moderate complexity
 - Spec: Complex features with plan review
@@ -79,6 +86,7 @@ Deployment and operations:
 ### Best Practices
 
 **Covers**:
+
 - Writing effective feature descriptions (STAR framework)
 - Context file strategies
 - Model selection (Haiku, Sonnet, Opus)
@@ -91,6 +99,7 @@ Deployment and operations:
 **Time to Read**: ~30 minutes
 
 **Key Takeaways**:
+
 - Use STAR framework for descriptions
 - Keep context files concise and updated
 - Sonnet is recommended default model
@@ -99,6 +108,7 @@ Deployment and operations:
 ### Deployment
 
 **Covers**:
+
 - Web browser deployment (Nginx, Apache, PM2, systemd)
 - Electron desktop builds (macOS, Windows, Linux)
 - Docker containerization
@@ -110,6 +120,7 @@ Deployment and operations:
 **Time to Complete**: ~1-2 hours (depending on deployment target)
 
 **Deployment Modes**:
+
 - Development: `npm run dev:web` or `npm run dev:electron`
 - Production Web: Nginx/Apache + PM2/systemd
 - Production Desktop: Platform-specific installers
@@ -118,6 +129,7 @@ Deployment and operations:
 ### Troubleshooting
 
 **Covers**:
+
 - Authentication issues (API keys, rate limits)
 - Git and worktree issues (creation fails, permissions)
 - Server and connection issues (port conflicts, WebSocket)
@@ -128,6 +140,7 @@ Deployment and operations:
 - Performance issues (slow UI, slow agents)
 
 **Use When**:
+
 - Encountering errors or unexpected behavior
 - Features not working as expected
 - Performance problems
@@ -228,6 +241,7 @@ Deployment and operations:
 See: [Planning Modes - Choosing the Right Mode](planning-modes.md#choosing-the-right-mode)
 
 **Quick Answer**:
+
 - **Skip**: Simple features (1-2 files)
 - **Lite**: Moderate features (3-5 files)
 - **Spec**: Complex features (5-10 files)
@@ -238,6 +252,7 @@ See: [Planning Modes - Choosing the Right Mode](planning-modes.md#choosing-the-r
 See: [Best Practices - Model Selection](best-practices.md#model-selection)
 
 **Quick Answer**:
+
 - **Haiku**: Simple tasks, fast, economical
 - **Sonnet**: Most features, balanced (recommended default)
 - **Opus**: Complex features, critical code
@@ -247,6 +262,7 @@ See: [Best Practices - Model Selection](best-practices.md#model-selection)
 See: [Deployment Guide](deployment.md)
 
 **Quick Answer**:
+
 - Web: Nginx + PM2 or systemd
 - Desktop: Build with electron-builder
 - Container: Docker Compose
@@ -256,6 +272,7 @@ See: [Deployment Guide](deployment.md)
 See: [Troubleshooting - Feature Stuck in Progress](troubleshooting.md#feature-stuck-in-in-progress)
 
 **Common Causes**:
+
 - Network issues
 - API rate limits
 - Long-running task (be patient)
@@ -265,6 +282,7 @@ See: [Troubleshooting - Feature Stuck in Progress](troubleshooting.md#feature-st
 See: [Best Practices - Writing Effective Feature Descriptions](best-practices.md#writing-effective-feature-descriptions)
 
 **Use STAR Framework**:
+
 - **S**ituation: Why needed?
 - **T**ask: What to build?
 - **A**cceptance: How to verify?
@@ -299,6 +317,7 @@ Found an issue or want to improve these guides?
 3. Submit PR: Fork, edit, submit pull request
 
 **What to Include**:
+
 - Clear, step-by-step instructions
 - Code examples where helpful
 - Screenshots for UI guidance

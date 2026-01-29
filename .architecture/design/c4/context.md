@@ -79,12 +79,14 @@ This diagram shows Automaker in the context of its users and external systems.
 ## System Boundary
 
 **Inside the System (Automaker)**:
+
 - Web UI (React + Vite)
 - Desktop App (Electron)
 - Backend Server (Express + WebSocket)
 - Shared Libraries (7 npm packages)
 
 **Outside the System**:
+
 - **Developer**: Creates features, reviews AI-generated code, configures settings
 - **Anthropic Claude API**: Provides AI reasoning via Claude Agent SDK
 - **Git**: Version control system (local repository)
@@ -93,33 +95,33 @@ This diagram shows Automaker in the context of its users and external systems.
 
 ## External Dependencies
 
-| External System | Type | Protocol | Purpose |
-|-----------------|------|----------|---------|
-| Anthropic Claude API | AI Service | HTTPS/REST + SSE | AI reasoning, code generation, tool use |
-| Git | Version Control | Git CLI | Worktree creation, branch management, diff generation |
-| Project Codebase | File System | File I/O | Source code read/write operations |
-| File System | Storage | File I/O | Settings, credentials, agent sessions |
+| External System      | Type            | Protocol         | Purpose                                               |
+| -------------------- | --------------- | ---------------- | ----------------------------------------------------- |
+| Anthropic Claude API | AI Service      | HTTPS/REST + SSE | AI reasoning, code generation, tool use               |
+| Git                  | Version Control | Git CLI          | Worktree creation, branch management, diff generation |
+| Project Codebase     | File System     | File I/O         | Source code read/write operations                     |
+| File System          | Storage         | File I/O         | Settings, credentials, agent sessions                 |
 
 ## Data Flows
 
 ### Inbound Data Flows
 
-| Source | Destination | Data | Protocol |
-|--------|-------------|------|----------|
-| Developer | Automaker UI | Feature descriptions, settings, approvals | HTTP/WebSocket |
-| Anthropic API | Automaker Server | AI responses, tool results | HTTPS/SSE |
-| Git | Automaker Server | Repository status, diffs, logs | Git CLI output |
-| Project Codebase | Automaker Server | File contents, directory structures | File I/O |
+| Source           | Destination      | Data                                      | Protocol       |
+| ---------------- | ---------------- | ----------------------------------------- | -------------- |
+| Developer        | Automaker UI     | Feature descriptions, settings, approvals | HTTP/WebSocket |
+| Anthropic API    | Automaker Server | AI responses, tool results                | HTTPS/SSE      |
+| Git              | Automaker Server | Repository status, diffs, logs            | Git CLI output |
+| Project Codebase | Automaker Server | File contents, directory structures       | File I/O       |
 
 ### Outbound Data Flows
 
-| Source | Destination | Data | Protocol |
-|--------|-------------|------|----------|
-| Automaker UI | Developer | Feature status, agent output, logs | HTTP/WebSocket |
-| Automaker Server | Anthropic API | Prompts, context, tool requests | HTTPS |
-| Automaker Server | Git | Commands (worktree add, checkout, diff) | Git CLI |
-| Automaker Server | Project Codebase | Code modifications, new files | File I/O |
-| Automaker Server | File System | Settings, credentials, sessions | File I/O (JSON) |
+| Source           | Destination      | Data                                    | Protocol        |
+| ---------------- | ---------------- | --------------------------------------- | --------------- |
+| Automaker UI     | Developer        | Feature status, agent output, logs      | HTTP/WebSocket  |
+| Automaker Server | Anthropic API    | Prompts, context, tool requests         | HTTPS           |
+| Automaker Server | Git              | Commands (worktree add, checkout, diff) | Git CLI         |
+| Automaker Server | Project Codebase | Code modifications, new files           | File I/O        |
+| Automaker Server | File System      | Settings, credentials, sessions         | File I/O (JSON) |
 
 ## Security Boundaries
 
@@ -159,23 +161,23 @@ Developer Desktop App (Electron) → Embedded Server → Anthropic API
 
 ## System Characteristics
 
-| Characteristic | Description |
-|----------------|-------------|
-| **Users** | Individual developers or small teams |
-| **Scale** | Single-user, local execution |
-| **Availability** | On-demand (runs when developer launches) |
-| **Performance** | Bounded by AI API response time (seconds to minutes) |
-| **Data Volume** | Low (feature metadata, settings, agent sessions) |
-| **Persistence** | File-based (no database) |
+| Characteristic   | Description                                          |
+| ---------------- | ---------------------------------------------------- |
+| **Users**        | Individual developers or small teams                 |
+| **Scale**        | Single-user, local execution                         |
+| **Availability** | On-demand (runs when developer launches)             |
+| **Performance**  | Bounded by AI API response time (seconds to minutes) |
+| **Data Volume**  | Low (feature metadata, settings, agent sessions)     |
+| **Persistence**  | File-based (no database)                             |
 
 ## Quality Attributes
 
-| Quality | Strategy |
-|---------|----------|
-| **Safety** | Git worktree isolation protects main branch |
-| **Reliability** | Event-driven architecture with error handling |
-| **Usability** | Kanban UI, keyboard shortcuts, real-time feedback |
-| **Extensibility** | Provider abstraction supports multiple AI services |
+| Quality             | Strategy                                            |
+| ------------------- | --------------------------------------------------- |
+| **Safety**          | Git worktree isolation protects master branch       |
+| **Reliability**     | Event-driven architecture with error handling       |
+| **Usability**       | Kanban UI, keyboard shortcuts, real-time feedback   |
+| **Extensibility**   | Provider abstraction supports multiple AI services  |
 | **Maintainability** | Monorepo with shared packages, modular architecture |
 
 ## Related Documentation

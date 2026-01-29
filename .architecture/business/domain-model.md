@@ -19,36 +19,36 @@ The central entity representing a unit of work to be implemented by an AI agent.
 ```typescript
 interface Feature {
   // Identity
-  id: string;                    // Unique identifier (UUID)
-  title?: string;                // Human-readable title
-  category: string;              // Kanban column: backlog, in_progress, waiting_approval, verified
+  id: string; // Unique identifier (UUID)
+  title?: string; // Human-readable title
+  category: string; // Kanban column: backlog, in_progress, waiting_approval, verified
 
   // Description
-  description: string;           // What to implement (supports markdown)
+  description: string; // What to implement (supports markdown)
   descriptionHistory?: DescriptionHistoryEntry[]; // History of changes
 
   // Dependencies
-  dependencies?: string[];       // IDs of features that must complete first
-  priority?: number;             // Execution priority (higher = sooner)
+  dependencies?: string[]; // IDs of features that must complete first
+  priority?: number; // Execution priority (higher = sooner)
 
   // AI Configuration
-  model?: string;                // Claude model alias (opus, sonnet, haiku)
+  model?: string; // Claude model alias (opus, sonnet, haiku)
   thinkingLevel?: ThinkingLevel; // Thinking depth: none, medium, deep, ultra
   reasoningEffort?: ReasoningEffort; // Extended thinking token budget
-  planningMode?: PlanningMode;   // skip, lite, spec, full
+  planningMode?: PlanningMode; // skip, lite, spec, full
 
   // Execution
-  status?: string;               // Runtime status: pending, running, completed, failed
-  branchName?: string;           // Git branch name (undefined = use current worktree)
-  skipTests?: boolean;           // Skip test execution
+  status?: string; // Runtime status: pending, running, completed, failed
+  branchName?: string; // Git branch name (undefined = use current worktree)
+  skipTests?: boolean; // Skip test execution
 
   // Plan Approval
   requirePlanApproval?: boolean; // Require human approval of plan
   planSpec?: {
     status: 'pending' | 'generating' | 'generated' | 'approved' | 'rejected';
-    content?: string;            // Generated plan markdown
-    version: number;             // Plan version number
-    tasksCompleted?: number;     // Progress tracking
+    content?: string; // Generated plan markdown
+    version: number; // Plan version number
+    tasksCompleted?: number; // Progress tracking
     tasksTotal?: number;
   };
 
@@ -57,13 +57,13 @@ interface Feature {
   textFilePaths?: FeatureTextFilePath[]; // Additional context files
 
   // Outcomes
-  spec?: string;                 // Generated specification
-  summary?: string;              // Completion summary
-  error?: string;                // Error message if failed
+  spec?: string; // Generated specification
+  summary?: string; // Completion summary
+  error?: string; // Error message if failed
 
   // Audit
-  startedAt?: string;            // ISO timestamp
-  passes?: boolean;              // Test results
+  startedAt?: string; // ISO timestamp
+  passes?: boolean; // Test results
 }
 ```
 
@@ -73,7 +73,7 @@ interface Feature {
 2. **In Progress** (`in_progress`) - Agent actively implementing
 3. **Waiting Approval** (`waiting_approval`) - Complete, awaiting review
 4. **Verified** (`verified`) - Approved and integrated
-5. *(Implicit)* **Cancelled** - Feature removed/cancelled
+5. _(Implicit)_ **Cancelled** - Feature removed/cancelled
 
 **Runtime States** (status field):
 
@@ -91,21 +91,22 @@ Persistent conversational context with an AI agent for exploratory work.
 
 ```typescript
 interface AgentSession {
-  id: string;                    // Unique identifier
-  name: string;                  // User-defined session name
-  projectPath: string;           // Associated project
+  id: string; // Unique identifier
+  name: string; // User-defined session name
+  projectPath: string; // Associated project
 
-  createdAt: string;             // ISO timestamp
-  updatedAt: string;             // Last message timestamp
-  messageCount: number;          // Total messages in conversation
+  createdAt: string; // ISO timestamp
+  updatedAt: string; // Last message timestamp
+  messageCount: number; // Total messages in conversation
 
-  isArchived: boolean;           // Archived status
-  isDirty?: boolean;             // Has work needing review
-  tags?: string[];               // User-defined tags
+  isArchived: boolean; // Archived status
+  isDirty?: boolean; // Has work needing review
+  tags?: string[]; // User-defined tags
 }
 ```
 
 **Purpose**:
+
 - Exploratory conversations with AI
 - Project analysis
 - Code review
@@ -120,15 +121,16 @@ Isolated git worktree where feature implementation occurs.
 
 ```typescript
 interface WorktreeInfo {
-  featureId: string;             // Associated feature
-  branchName: string;            // Git branch name
-  path: string;                  // Absolute path to worktree
-  createdAt: string;             // ISO timestamp
-  status: 'active' | 'stale';    // Worktree health
+  featureId: string; // Associated feature
+  branchName: string; // Git branch name
+  path: string; // Absolute path to worktree
+  createdAt: string; // ISO timestamp
+  status: 'active' | 'stale'; // Worktree health
 }
 ```
 
 **Git Pattern**:
+
 ```bash
 # Created at
 .automaker/worktrees/{featureId}/
@@ -139,12 +141,13 @@ feature/{featureId}
 # Lifecycle
 1. Create: git worktree add .automaker/worktrees/{featureId} -b feature/{featureId}
 2. Use: Agent executes in worktree directory
-3. Review: git diff main feature/{featureId}
+3. Review: git diff master feature/{featureId}
 4. Integrate: Merge or create PR
 5. Cleanup: git worktree remove .automaker/worktrees/{featureId}
 ```
 
 **Isolation Benefits**:
+
 - Main branch protected during AI execution
 - Parallel feature development (multiple worktrees)
 - Easy rollback (delete worktree)
@@ -158,12 +161,12 @@ A software codebase managed by Automaker.
 
 ```typescript
 interface ProjectRef {
-  path: string;                  // Absolute path to project root
-  name: string;                  // Display name
-  lastOpened: number;            // Timestamp
-  isPinned?: boolean;            // Pinned to quick access
-  color?: string;                // Display color
-  description?: string;          // Optional description
+  path: string; // Absolute path to project root
+  name: string; // Display name
+  lastOpened: number; // Timestamp
+  isPinned?: boolean; // Pinned to quick access
+  color?: string; // Display color
+  description?: string; // Optional description
 }
 
 interface ProjectSettings {
@@ -171,15 +174,15 @@ interface ProjectSettings {
    * Per-project configuration stored at:
    * {projectPath}/.automaker/settings.json
    */
-  defaultModel?: string;         // Default Claude model
+  defaultModel?: string; // Default Claude model
   defaultPlanningMode?: PlanningMode;
   defaultThinkingLevel?: ThinkingLevel;
-  defaultProvider?: string;      // AI provider
+  defaultProvider?: string; // AI provider
   defaultReasoningEffort?: ReasoningEffort;
-  customSystemPrompt?: string;   // Project-specific system prompt
-  maxConcurrency?: number;       // Max concurrent features
+  customSystemPrompt?: string; // Project-specific system prompt
+  maxConcurrency?: number; // Max concurrent features
   gitConfig?: {
-    defaultBranch?: string;      // Default branch name
+    defaultBranch?: string; // Default branch name
     autoCommit?: boolean;
     autoPush?: boolean;
   };
@@ -193,6 +196,7 @@ interface ProjectSettings {
 ```
 
 **Storage Structure**:
+
 ```
 {projectPath}/
 ├── .automaker/
@@ -213,26 +217,27 @@ Custom AI agent configuration (deprecated in favor of Claude-Compatible Provider
 
 ```typescript
 interface ClaudeCompatibleProvider {
-  id: string;                    // Unique identifier
-  name: string;                  // Display name
+  id: string; // Unique identifier
+  name: string; // Display name
   type: 'anthropic' | 'openrouter' | 'custom';
 
-  baseUrl?: string;              // API endpoint (for custom)
+  baseUrl?: string; // API endpoint (for custom)
   apiKeySource: 'credentials' | 'env'; // Where to get API key
-  apiKeyEnvVar?: string;         // Environment variable name
+  apiKeyEnvVar?: string; // Environment variable name
   defaultModel: ClaudeModelAlias; // Default model alias
-  customSystemPrompt?: string;   // Profile-specific prompt
+  customSystemPrompt?: string; // Profile-specific prompt
 
   temperature?: number;
   maxTokens?: number;
   headers?: Record<string, string>; // Custom HTTP headers
 
-  isDefault?: boolean;           // Default provider
+  isDefault?: boolean; // Default provider
   availableModels?: ProviderModel[]; // Models this provider offers
 }
 ```
 
 **Purpose**:
+
 - Multiple API providers (Anthropic, OpenRouter, custom)
 - Custom system prompts per provider
 - Temperature/token overrides
@@ -245,16 +250,19 @@ Documentation automatically injected into AI agent prompts.
 **Location**: `{projectPath}/.automaker/context/`
 
 **Supported Formats**:
+
 - `.md` - Markdown documentation
 - `.txt` - Plain text
 - Images - Screenshots, diagrams (PNG, JPG, etc.)
 
 **Auto-Loading**:
+
 1. All files in `.automaker/context/` automatically loaded
 2. Prepended to every agent prompt
 3. Ensures AI always has project context
 
 **Common Context Files**:
+
 - `coding-standards.md` - Project conventions
 - `architecture.md` - System design
 - `api-docs.md` - API specifications
@@ -297,12 +305,12 @@ Determines how AI agent generates implementation plans:
 type PlanningMode = 'skip' | 'lite' | 'spec' | 'full';
 ```
 
-| Mode | Description | Use Case |
-|------|-------------|----------|
-| `skip` | Direct implementation without plan | Simple, well-defined tasks |
-| `lite` | Quick plan outline | Medium complexity |
+| Mode   | Description                               | Use Case                               |
+| ------ | ----------------------------------------- | -------------------------------------- |
+| `skip` | Direct implementation without plan        | Simple, well-defined tasks             |
+| `lite` | Quick plan outline                        | Medium complexity                      |
 | `spec` | Task breakdown with multi-agent execution | Complex features needing parallel work |
-| `full` | Phased execution with detailed planning | Large, multi-phase implementations |
+| `full` | Phased execution with detailed planning   | Large, multi-phase implementations     |
 
 ### ThinkingLevel
 
@@ -312,12 +320,12 @@ Extended thinking depth for complex problem-solving:
 type ThinkingLevel = 'none' | 'medium' | 'deep' | 'ultra';
 ```
 
-| Level | Token Budget | Use Case |
-|-------|--------------|----------|
-| `none` | Standard | Routine tasks |
-| `medium` | Enhanced | Non-trivial problems |
-| `deep` | Significant | Complex algorithms, architecture |
-| `ultra` | Maximum | Cutting-edge research problems |
+| Level    | Token Budget | Use Case                         |
+| -------- | ------------ | -------------------------------- |
+| `none`   | Standard     | Routine tasks                    |
+| `medium` | Enhanced     | Non-trivial problems             |
+| `deep`   | Significant  | Complex algorithms, architecture |
+| `ultra`  | Maximum      | Cutting-edge research problems   |
 
 **Token Budgets**: See `THINKING_TOKEN_BUDGET` in `libs/types/src/settings.ts`
 
@@ -337,12 +345,18 @@ UI theme selection:
 
 ```typescript
 type ThemeMode =
-  | 'dark' | 'light'
-  | 'dracula' | 'nord' | 'catppuccin-mocha'
-  | 'github-dark' | 'github-light'
-  | 'solarized-dark' | 'solarized-light'
-  | 'high-contrast-dark' | 'high-contrast-light'
-  // ... 25+ themes
+  | 'dark'
+  | 'light'
+  | 'dracula'
+  | 'nord'
+  | 'catppuccin-mocha'
+  | 'github-dark'
+  | 'github-light'
+  | 'solarized-dark'
+  | 'solarized-light'
+  | 'high-contrast-dark'
+  | 'high-contrast-light';
+// ... 25+ themes
 ```
 
 ### ModelProvider
@@ -374,7 +388,7 @@ type ModelProvider = 'claude' | 'codex' | 'cursor' | 'opencode';
 
 4. **Worktree Isolation**
    - Each feature executes in isolated git worktree
-   - Protects main branch from AI changes
+   - Protects master branch from AI changes
    - Automatic cleanup on completion/cancellation
 
 5. **Status Transitions**

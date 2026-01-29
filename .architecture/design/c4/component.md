@@ -506,7 +506,7 @@ The Shared Libraries (`libs/`) provide reusable functionality for both UI and Se
 │   │   • getGitStatus() - git status                                  │              │
 │   │   • getGitLog() - git log                                        │              │
 │   │   • commitChanges() - git add && git commit                      │              │
-│   │   • mergeToBranch() - Merge worktree changes to main             │              │
+│   │   • mergeToBranch() - Merge worktree changes to development             │              │
 │   │                                                                   │              │
 │   └───────────────────────────────────────────────────────────────┘                 │
 │                                                                                      │

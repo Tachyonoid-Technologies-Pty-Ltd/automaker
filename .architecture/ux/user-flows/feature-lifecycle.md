@@ -76,7 +76,7 @@ The complete journey of a feature from conception to verification, including all
 │ Status: Approved, Ready to Merge     │
 │                                      │
 │ User Actions:                        │
-│ - Merge worktree to main             │
+│ - Merge worktree to development             │
 │ - Create pull request                │
 │ - Delete worktree                    │
 │ - Archive feature                    │
@@ -88,6 +88,7 @@ The complete journey of a feature from conception to verification, including all
 ### Step 1: Create Feature
 
 **User Actions**:
+
 1. Navigate to Board view (`K`)
 2. Click "New Feature" or press `Ctrl+N`
 3. Fill in feature details:
@@ -102,6 +103,7 @@ The complete journey of a feature from conception to verification, including all
 4. Click "Create Feature"
 
 **System Actions**:
+
 - Generate unique feature ID (UUID)
 - Create `.automaker/features/{id}/` directory
 - Save `feature.json`
@@ -116,6 +118,7 @@ The complete journey of a feature from conception to verification, including all
 ### Step 2: Configure and Prepare
 
 **User Actions** (while in Backlog):
+
 - Edit description if needed
 - Add/remove images
 - Set or update dependencies
@@ -124,6 +127,7 @@ The complete journey of a feature from conception to verification, including all
 - Enable/disable plan approval requirement
 
 **System Actions**:
+
 - Update `feature.json` on each change
 - Emit `feature:updated` event
 - Validate dependencies (no circular deps)
@@ -133,11 +137,13 @@ The complete journey of a feature from conception to verification, including all
 ### Step 3: Start Execution
 
 **User Actions**:
+
 1. Drag feature card to "In Progress" column
    - Alternative: Right-click → "Move to In Progress"
    - Alternative: Select feature, press keyboard shortcut
 
 **System Actions**:
+
 1. **Dependency Check**:
    - Verify all dependencies are in "Verified" state
    - If blocked: Show warning, prevent move
@@ -149,9 +155,11 @@ The complete journey of a feature from conception to verification, including all
    - If available: Proceed immediately
 
 3. **Git Worktree Creation**:
+
    ```bash
    git worktree add .automaker/worktrees/{featureId} -b feature/{featureId}
    ```
+
    - Emit `worktree:created` event
 
 4. **Context Loading**:
@@ -171,6 +179,7 @@ The complete journey of a feature from conception to verification, including all
    - Wait for approval if `requirePlanApproval: true`
 
 **User Monitoring**:
+
 - View real-time progress in feature card
 - See tool use indicators (file reads, commands)
 - Watch terminal if needed
@@ -183,6 +192,7 @@ The complete journey of a feature from conception to verification, including all
 **Triggered When**: Planning mode is `spec` or `full` AND `requirePlanApproval: true`
 
 **User Actions**:
+
 1. Plan notification appears
 2. Click "View Plan" on feature card
 3. Review plan content:
@@ -196,11 +206,13 @@ The complete journey of a feature from conception to verification, including all
    - **Modify**: Send additional instructions, request regeneration
 
 **System Actions on Approval**:
+
 - Update `feature.planSpec.status = 'approved'`
 - Emit `plan:approved` event
 - Resume agent execution
 
 **System Actions on Rejection**:
+
 - Update `feature.planSpec.status = 'rejected'`
 - Emit `plan:rejected` event
 - Stop execution
@@ -211,6 +223,7 @@ The complete journey of a feature from conception to verification, including all
 ### Step 5: Implementation
 
 **Automatic (Agent Actions)**:
+
 1. Read relevant files
 2. Analyze existing code
 3. Write new code / modify existing
@@ -219,6 +232,7 @@ The complete journey of a feature from conception to verification, including all
 6. Save output to `agent-output.md`
 
 **User Monitoring**:
+
 - Watch `agent:progress` events
 - See tool use in real-time:
   - "Reading file: src/auth.ts"
@@ -228,6 +242,7 @@ The complete journey of a feature from conception to verification, including all
 - Send follow-up instructions if needed
 
 **System Progress Events**:
+
 - `agent:progress` (frequent updates)
 - `agent:toolUse` (each tool invocation)
 - Terminal output (if commands executed)
@@ -237,6 +252,7 @@ The complete journey of a feature from conception to verification, including all
 ### Step 6: Completion
 
 **Agent Completes Successfully**:
+
 1. Generate summary of changes
 2. Save output log
 3. Emit `agent:complete` event
@@ -245,6 +261,7 @@ The complete journey of a feature from conception to verification, including all
 6. Show notification: "Feature '{title}' complete"
 
 **Agent Fails**:
+
 1. Capture error details
 2. Save error to `feature.error`
 3. Emit `agent:error` event
@@ -252,6 +269,7 @@ The complete journey of a feature from conception to verification, including all
 5. Show notification: "Feature '{title}' failed: {error}"
 
 **User Options on Failure**:
+
 - View error log
 - Send instructions to retry
 - Move back to Backlog
@@ -262,6 +280,7 @@ The complete journey of a feature from conception to verification, including all
 ### Step 7: Review Changes
 
 **User Actions** (in Waiting Approval):
+
 1. Click feature card to open details
 2. View tabs:
    - **Output**: Agent's execution log
@@ -285,6 +304,7 @@ The complete journey of a feature from conception to verification, including all
    - Verify functionality
 
 **Worktree Commands** (via Terminal or Worktree view):
+
 ```bash
 # Switch to worktree
 cd .automaker/worktrees/{featureId}
@@ -296,7 +316,7 @@ npm test
 npm run dev
 
 # View changes
-git diff main
+git diff master
 ```
 
 ---
@@ -306,10 +326,12 @@ git diff main
 **Option A: Approve**
 
 **User Actions**:
+
 1. Click "Approve" button
 2. Confirm approval
 
 **System Actions**:
+
 - Move feature to "Verified" column
 - Emit `feature:statusChange` event
 - Show notification: "Feature approved"
@@ -318,11 +340,13 @@ git diff main
 **Option B: Request Changes**
 
 **User Actions**:
+
 1. Click "Request Changes"
 2. Provide feedback/instructions
 3. Confirm
 
 **System Actions**:
+
 - Move feature back to "In Progress"
 - Send feedback to agent (continue session)
 - Agent iterates on changes
@@ -330,11 +354,13 @@ git diff main
 **Option C: Reject**
 
 **User Actions**:
+
 1. Click "Reject"
 2. Provide reason
 3. Confirm
 
 **System Actions**:
+
 - Move feature to Backlog
 - Mark as needs rework
 - Clean up worktree (optional)
@@ -346,16 +372,18 @@ git diff main
 **User Actions** (in Verified column):
 
 **Option A: Merge Directly**
+
 1. Click "Merge to Main"
 2. Confirm merge
 3. System executes:
    ```bash
-   git checkout main
+   git checkout development
    git merge feature/{featureId}
    git worktree remove .automaker/worktrees/{featureId}
    ```
 
 **Option B: Create Pull Request**
+
 1. Click "Create PR"
 2. Review PR details:
    - Title (auto-generated from feature)
@@ -368,6 +396,7 @@ git diff main
    ```
 
 **Option C: Manual Integration**
+
 1. Use terminal for custom git operations
 2. Keep worktree for further work
 3. Mark feature as complete manually

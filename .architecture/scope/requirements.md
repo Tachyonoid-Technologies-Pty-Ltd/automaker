@@ -11,12 +11,14 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ## Requirements Taxonomy
 
 **Priority Levels**:
+
 - **Must Have (P0)**: Core functionality required for MVP
 - **Should Have (P1)**: Important features for usability
 - **Could Have (P2)**: Nice-to-have enhancements
 - **Won't Have (P3)**: Explicitly out of scope
 
 **Requirement IDs**: FR-{category}-{number}
+
 - **FR**: Functional Requirement
 - **NFR**: Non-Functional Requirement
 
@@ -25,6 +27,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-1: Feature Management
 
 **FR-1.1: Create Feature** (P0)
+
 - **Description**: User shall be able to create a new feature with title, description, category, and options
 - **Input**:
   - Title (string, optional)
@@ -41,6 +44,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Feature ID is unique (UUID)
 
 **FR-1.2: List Features** (P0)
+
 - **Description**: User shall be able to view all features for a project
 - **Output**: Array of features grouped by category
 - **Acceptance**:
@@ -49,6 +53,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Drag-and-drop between categories
 
 **FR-1.3: Update Feature** (P0)
+
 - **Description**: User shall be able to modify feature metadata
 - **Input**: Feature ID, fields to update
 - **Output**: Updated feature object
@@ -58,6 +63,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Last updated timestamp set
 
 **FR-1.4: Delete Feature** (P1)
+
 - **Description**: User shall be able to delete a feature and its associated data
 - **Input**: Feature ID
 - **Output**: Confirmation of deletion
@@ -67,6 +73,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Associated worktree cleaned up (if exists)
 
 **FR-1.5: Move Feature Between Categories** (P0)
+
 - **Description**: User shall be able to change feature category via drag-and-drop or context menu
 - **Input**: Feature ID, new category
 - **Output**: Updated feature
@@ -78,6 +85,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-2: Agent Execution
 
 **FR-2.1: Execute Feature** (P0)
+
 - **Description**: System shall execute AI agent to implement feature
 - **Input**: Feature ID
 - **Process**:
@@ -96,6 +104,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Execution completes or error handled
 
 **FR-2.2: Stop Execution** (P0)
+
 - **Description**: User shall be able to interrupt running agent execution
 - **Input**: Execution ID (session ID)
 - **Output**: Confirmation of stop
@@ -106,6 +115,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - User notified of stop
 
 **FR-2.3: View Agent Output** (P0)
+
 - **Description**: User shall be able to view real-time agent output
 - **Output**: Stream of agent messages, tool use, results
 - **Acceptance**:
@@ -115,6 +125,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Auto-scroll to latest output
 
 **FR-2.4: Send Message to Agent** (P1)
+
 - **Description**: User shall be able to send messages to running agent
 - **Input**: Message text
 - **Output**: Message added to conversation
@@ -124,6 +135,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Conversation context maintained
 
 **FR-2.5: View Agent History** (P1)
+
 - **Description**: User shall be able to view past agent sessions
 - **Output**: List of sessions with metadata (date, feature, duration)
 - **Acceptance**:
@@ -132,6 +144,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Clicking session loads full conversation
 
 **FR-2.6: Clear Agent History** (P2)
+
 - **Description**: User shall be able to clear agent conversation history
 - **Input**: Session ID or "all"
 - **Output**: Confirmation of deletion
@@ -142,6 +155,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-3: Planning Modes
 
 **FR-3.1: Skip Planning Mode** (P0)
+
 - **Description**: Agent shall execute immediately without planning phase
 - **Behavior**:
   - No plan created
@@ -153,6 +167,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Agent output begins streaming
 
 **FR-3.2: Lite Planning Mode** (P0)
+
 - **Description**: Agent shall create quick outline then proceed immediately
 - **Behavior**:
   - Agent generates bullet-point outline
@@ -164,6 +179,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Execution doesn't wait for approval
 
 **FR-3.3: Spec Planning Mode** (P0)
+
 - **Description**: Agent shall create detailed plan and wait for user approval
 - **Behavior**:
   - Agent generates detailed specification
@@ -177,6 +193,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Modified plan saved before execution
 
 **FR-3.4: Full Planning Mode** (P1)
+
 - **Description**: Multiple agents shall create plans in parallel, then execute in parallel
 - **Behavior**:
   - Planning agent creates master plan
@@ -194,6 +211,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-4: Git Integration
 
 **FR-4.1: Create Worktree** (P0)
+
 - **Description**: System shall create git worktree for isolated feature execution
 - **Input**: Feature ID, branch name
 - **Output**: Worktree path
@@ -204,6 +222,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Metadata saved to worktree meta.json
 
 **FR-4.2: Delete Worktree** (P0)
+
 - **Description**: System shall clean up worktree after feature completion or cancellation
 - **Input**: Worktree path
 - **Output**: Confirmation of deletion
@@ -214,6 +233,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - No orphaned worktrees remain
 
 **FR-4.3: Generate Git Diff** (P0)
+
 - **Description**: System shall generate diff of changes in worktree
 - **Input**: Worktree path
 - **Output**: Git diff output
@@ -224,6 +244,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Diff stats (files changed, insertions, deletions)
 
 **FR-4.4: Git Status** (P1)
+
 - **Description**: User shall be able to view git status of worktree
 - **Output**: Git status output
 - **Acceptance**:
@@ -233,6 +254,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Branch name displayed
 
 **FR-4.5: Git Log** (P2)
+
 - **Description**: User shall be able to view git commit history
 - **Input**: Limit (number of commits)
 - **Output**: Git log output
@@ -244,6 +266,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-5: Context Management
 
 **FR-5.1: List Context Files** (P0)
+
 - **Description**: User shall be able to view context files in project
 - **Output**: List of `.md` files in `.automaker/context/`
 - **Acceptance**:
@@ -252,6 +275,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Files previewable (first N lines)
 
 **FR-5.2: Create Context File** (P0)
+
 - **Description**: User shall be able to create context file
 - **Input**: Filename, content
 - **Output**: Created file
@@ -261,6 +285,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Markdown syntax supported
 
 **FR-5.3: Edit Context File** (P0)
+
 - **Description**: User shall be able to edit context file
 - **Input**: Filename, new content
 - **Output**: Updated file
@@ -270,6 +295,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Markdown preview available
 
 **FR-5.4: Delete Context File** (P1)
+
 - **Description**: User shall be able to delete context file
 - **Input**: Filename
 - **Output**: Confirmation of deletion
@@ -279,6 +305,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Agent prompts no longer include file
 
 **FR-5.5: Load Context into Prompt** (P0)
+
 - **Description**: System shall automatically load context files into agent prompts
 - **Behavior**: Context files injected before feature description
 - **Acceptance**:
@@ -290,6 +317,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-6: Settings Management
 
 **FR-6.1: View Global Settings** (P0)
+
 - **Description**: User shall be able to view global application settings
 - **Output**: Settings object
 - **Acceptance**:
@@ -298,6 +326,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Current values displayed
 
 **FR-6.2: Update Global Settings** (P0)
+
 - **Description**: User shall be able to modify global settings
 - **Input**: Settings object (partial)
 - **Output**: Updated settings
@@ -307,6 +336,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Invalid settings rejected with error message
 
 **FR-6.3: Manage API Keys** (P0)
+
 - **Description**: User shall be able to manage API keys for AI providers
 - **Input**: Provider name, API key
 - **Output**: Confirmation of save
@@ -317,6 +347,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Keys validated before saving
 
 **FR-6.4: Manage Profiles** (P1)
+
 - **Description**: User shall be able to create AI profiles with predefined settings
 - **Input**: Profile name, model, planning mode, thinking level
 - **Output**: Created profile
@@ -326,6 +357,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Default profile configurable
 
 **FR-6.5: Manage Keyboard Shortcuts** (P1)
+
 - **Description**: User shall be able to customize keyboard shortcuts
 - **Input**: Action name, key combination
 - **Output**: Updated shortcut
@@ -336,6 +368,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Platform-specific shortcuts (macOS vs Windows/Linux)
 
 **FR-6.6: Manage Themes** (P1)
+
 - **Description**: User shall be able to select UI theme
 - **Input**: Theme name
 - **Output**: Applied theme
@@ -346,6 +379,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Theme persists across restarts
 
 **FR-6.7: View Project Settings** (P2)
+
 - **Description**: User shall be able to view project-specific settings
 - **Output**: Project settings object
 - **Acceptance**:
@@ -354,6 +388,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Project-specific defaults shown
 
 **FR-6.8: Update Project Settings** (P2)
+
 - **Description**: User shall be able to modify project-specific settings
 - **Input**: Settings object
 - **Output**: Updated settings
@@ -365,6 +400,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-7: Terminal
 
 **FR-7.1: Open Terminal** (P1)
+
 - **Description**: User shall be able to open interactive terminal session
 - **Output**: Terminal emulator window
 - **Acceptance**:
@@ -374,6 +410,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Terminal persists until closed
 
 **FR-7.2: Execute Command in Terminal** (P1)
+
 - **Description**: User shall be able to execute shell commands
 - **Input**: Command string
 - **Output**: Command output
@@ -384,6 +421,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Command history available
 
 **FR-7.3: Resize Terminal** (P2)
+
 - **Description**: User shall be able to resize terminal window
 - **Input**: Rows, columns
 - **Output**: Resized terminal
@@ -393,6 +431,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Layout adapts to resize
 
 **FR-7.4: Close Terminal** (P1)
+
 - **Description**: User shall be able to close terminal session
 - **Output**: Confirmation of close
 - **Acceptance**:
@@ -403,6 +442,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-8: Project Management
 
 **FR-8.1: Select Project** (P0)
+
 - **Description**: User shall be able to select project directory
 - **Input**: Directory path
 - **Output**: Selected project
@@ -413,6 +453,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - UI updates to show project
 
 **FR-8.2: Create Project** (P1)
+
 - **Description**: User shall be able to create new project
 - **Input**: Project name, directory path
 - **Output**: Created project
@@ -423,6 +464,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Initial context files created
 
 **FR-8.3: View Project List** (P1)
+
 - **Description**: User shall be able to view recently used projects
 - **Output**: List of projects
 - **Acceptance**:
@@ -434,6 +476,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-9: Dependency Management
 
 **FR-9.1: View Feature Dependencies** (P1)
+
 - **Description**: User shall be able to view dependency graph of features
 - **Output**: Dependency graph visualization
 - **Acceptance**:
@@ -443,6 +486,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Graph interactive (click to focus)
 
 **FR-9.2: Resolve Dependencies** (P1)
+
 - **Description**: System shall resolve feature execution order based on dependencies
 - **Input**: List of features with dependencies
 - **Output**: Ordered list (topological sort)
@@ -453,6 +497,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Parallel execution where possible
 
 **FR-9.3: Set Feature Dependencies** (P1)
+
 - **Description**: User shall be able to specify feature dependencies
 - **Input**: Feature ID, array of dependency feature IDs
 - **Output**: Updated feature
@@ -463,6 +508,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Auto-mode respects dependencies
 
 **FR-9.4: Execute Features in Order** (P1)
+
 - **Description**: Auto-mode shall execute features in dependency order
 - **Input**: List of feature IDs
 - **Output**: Execution results
@@ -475,6 +521,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### FR-10: Analysis and Documentation
 
 **FR-10.1: Analyze Project Structure** (P2)
+
 - **Description**: System shall analyze project structure and generate documentation
 - **Input**: Project path
 - **Output**: Project analysis JSON
@@ -486,6 +533,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Analysis saved to `.automaker/analysis.json`
 
 **FR-10.2: Generate Project Specification** (P2)
+
 - **Description**: User shall be able to create project specification document
 - **Input**: Project description, tech stack, architecture notes
 - **Output**: Generated specification
@@ -495,6 +543,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Spec used for context by agents
 
 **FR-10.3: View Agent Session Metadata** (P1)
+
 - **Description**: User shall be able to view metadata about agent sessions
 - **Output**: Session metadata list
 - **Acceptance**:
@@ -508,6 +557,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### NFR-1: Performance
 
 **NFR-1.1: Response Time** (P0)
+
 - **Description**: UI shall respond to user actions within specified time
 - **Requirements**:
   - Feature creation: < 1 second
@@ -517,6 +567,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Navigation: < 500ms
 
 **NFR-1.2: Agent Execution** (P0)
+
 - **Description**: Agent shall execute features within reasonable time
 - **Requirements**:
   - Simple features (skip mode): 1-5 minutes
@@ -525,6 +576,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Timeout after 2 hours (configurable)
 
 **NFR-1.3: Scalability** (P1)
+
 - **Description**: System shall support typical project sizes
 - **Requirements**:
   - Up to 1000 features per project
@@ -536,6 +588,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### NFR-2: Reliability
 
 **NFR-2.1: Uptime** (P1)
+
 - **Description**: Server shall be available for use
 - **Requirements**:
   - Server startup time: < 5 seconds
@@ -544,6 +597,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - No memory leaks (24+ hour operation)
 
 **NFR-2.2: Data Integrity** (P0)
+
 - **Description**: User data shall not be lost or corrupted
 - **Requirements**:
   - Atomic file writes (temp file + rename)
@@ -552,6 +606,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Backup/restore procedures documented
 
 **NFR-2.3: Error Handling** (P0)
+
 - **Description**: System shall handle errors gracefully
 - **Requirements**:
   - All errors caught and logged
@@ -560,7 +615,8 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Recovery procedures suggested
 
 **NFR-2.4: Git Safety** (P0)
-- **Description**: System shall never break main branch
+
+- **Description**: System shall never break master branch
 - **Requirements**:
   - All agent operations in worktrees
   - Main branch never modified by agent
@@ -570,6 +626,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### NFR-3: Usability
 
 **NFR-3.1: Learnability** (P0)
+
 - **Description**: New users shall be able to use Automaker effectively
 - **Requirements**:
   - Setup wizard completes in < 5 minutes
@@ -578,6 +635,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Tooltips and inline help
 
 **NFR-3.2: Accessibility** (P2)
+
 - **Description**: UI shall be accessible to users with disabilities
 - **Requirements**:
   - Keyboard navigation for all features
@@ -586,6 +644,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Font size customization
 
 **NFR-3.3: Internationalization** (P3)
+
 - **Description**: System shall support multiple languages (future)
 - **Requirements**:
   - Externalize all UI strings
@@ -596,6 +655,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### NFR-4: Security
 
 **NFR-4.1: API Key Protection** (P0)
+
 - **Description**: API keys shall be stored securely
 - **Requirements**:
   - Credentials file permissions: 0600
@@ -604,6 +664,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Support for environment variables
 
 **NFR-4.2: Path Traversal Prevention** (P0)
+
 - **Description**: System shall prevent path traversal attacks
 - **Requirements**:
   - All file paths validated
@@ -612,6 +673,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Symlinks not followed outside allowed paths
 
 **NFR-4.3: Command Injection Prevention** (P0)
+
 - **Description**: System shall prevent command injection
 - **Requirements**:
   - Shell commands escaped/sanitized
@@ -620,6 +682,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Dangerous commands warned (rm, format, etc.)
 
 **NFR-4.4: Authentication** (P2)
+
 - **Description**: System shall authenticate users (future)
 - **Requirements**:
   - NOTE: No authentication for MVP (local-only)
@@ -629,6 +692,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### NFR-5: Compatibility
 
 **NFR-5.1: Platform Support** (P0)
+
 - **Description**: System shall support major operating systems
 - **Requirements**:
   - Windows 10/11
@@ -636,6 +700,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Linux (Ubuntu 20.04+, Debian 11+, Fedora 35+)
 
 **NFR-5.2: Node.js Version** (P0)
+
 - **Description**: System shall require specific Node.js version
 - **Requirements**:
   - Node.js 18.x LTS or 20.x LTS
@@ -643,6 +708,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Clear error message if wrong version
 
 **NFR-5.3: Git Version** (P0)
+
 - **Description**: System shall require git with worktree support
 - **Requirements**:
   - Git 2.17+ (worktree support)
@@ -650,6 +716,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Version check on startup
 
 **NFR-5.4: Browser Support** (P0)
+
 - **Description**: Web UI shall support modern browsers
 - **Requirements**:
   - Chrome/Edge 90+
@@ -660,6 +727,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### NFR-6: Maintainability
 
 **NFR-6.1: Code Quality** (P1)
+
 - **Description**: Codebase shall maintain quality standards
 - **Requirements**:
   - TypeScript strict mode enabled
@@ -668,6 +736,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Test coverage > 70%
 
 **NFR-6.2: Documentation** (P1)
+
 - **Description**: Code shall be well-documented
 - **Requirements**:
   - All public APIs documented with TSDoc
@@ -676,6 +745,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - README with setup instructions
 
 **NFR-6.3: Testing** (P1)
+
 - **Description**: System shall have automated tests
 - **Requirements**:
   - Unit tests for utilities
@@ -684,6 +754,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
   - Tests run in CI/CD
 
 **NFR-6.4: Logging** (P1)
+
 - **Description**: System shall log sufficient information for debugging
 - **Requirements**:
   - Structured logging (JSON)
@@ -696,17 +767,20 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### Technical Constraints
 
 **TC-1: Technology Stack** (P0)
+
 - Frontend: React 19, Vite 7, TypeScript 5.9
 - Backend: Node.js, Express 5, TypeScript 5.9
 - AI: Anthropic Claude Agent SDK
 - Storage: File-based JSON (no database)
 
 **TC-2: Deployment Model** (P0)
+
 - Local execution only (localhost)
 - Single-user (no multi-tenancy)
 - No cloud services required
 
 **TC-3: Git Requirement** (P0)
+
 - Projects must be git repositories
 - Git 2.17+ required for worktree support
 - Git must be available in PATH
@@ -714,16 +788,19 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### Business Constraints
 
 **BC-1: Development Resources** (P0)
+
 - Small development team
 - Limited budget (uses paid APIs)
 - Timeline: MVP in 3-6 months
 
 **BC-2: API Costs** (P0)
+
 - Anthropic API costs apply
 - User must provide own API key
 - No cost estimation guarantees
 
 **BC-3: Liability** (P0)
+
 - AI-generated code is user's responsibility
 - No warranty on code quality
 - User must review before merging
@@ -733,6 +810,7 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### MVP Criteria (P0 Requirements)
 
 **Must Have for MVP**:
+
 - ✅ User can create feature
 - ✅ Agent executes feature (with tools)
 - ✅ Output streamed in real-time
@@ -747,13 +825,15 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### Success Criteria
 
 **Quantitative**:
+
 - Time to first feature: < 10 minutes
 - Agent success rate: > 95%
 - API key security: 100% (no exposures)
-- Git safety: 0 main branch breaks
+- Git safety: 0 master branch breaks
 - UI responsiveness: 60 FPS
 
 **Qualitative**:
+
 - User satisfaction: > 4/5
 - Code quality: Approvable in PR review
 - Documentation: Complete for all features
@@ -764,17 +844,20 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### Testing Strategy
 
 **Unit Tests**:
-- All utilities (@automaker/*)
+
+- All utilities (@automaker/\*)
 - Service layer (AgentService, FeatureLoader)
 - Provider implementations (ClaudeProvider)
 
 **Integration Tests**:
+
 - API endpoints
 - Agent execution flow
 - Git operations
 - Settings persistence
 
 **E2E Tests**:
+
 - Critical user paths (create feature, execute, review)
 - Setup wizard
 - API key entry
@@ -782,11 +865,13 @@ This document specifies the formal requirements for Automaker, an autonomous AI 
 ### Validation Methods
 
 **FR Validation**:
+
 - Manual testing of each requirement
 - Automated test coverage
 - User acceptance testing
 
 **NFR Validation**:
+
 - Performance testing (load, stress)
 - Security audit
 - Accessibility audit

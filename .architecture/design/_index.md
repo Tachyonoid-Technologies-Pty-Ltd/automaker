@@ -8,25 +8,27 @@ This folder contains architecture diagrams, data schemas, design decisions, and 
 
 ## Contents
 
-| Folder/File | Description | Status |
-|-------------|-------------|--------|
-| [c4/](c4/) | C4 architecture diagrams (Context, Container, Component, Code) | To be created |
-| [data/](data/) | Data schemas and storage design | ✅ |
-| [decisions/](decisions/) | Architectural Decision Records (ADRs) | To be created |
-| [architecture-overview.md](architecture-overview.md) | High-level architecture summary | ✅ |
-| [tech-stack.md](tech-stack.md) | Technology stack rationale | To be created |
-| [patterns.md](patterns.md) | Key architectural patterns in use | To be created |
+| Folder/File                                          | Description                                                    | Status        |
+| ---------------------------------------------------- | -------------------------------------------------------------- | ------------- |
+| [c4/](c4/)                                           | C4 architecture diagrams (Context, Container, Component, Code) | To be created |
+| [data/](data/)                                       | Data schemas and storage design                                | ✅            |
+| [decisions/](decisions/)                             | Architectural Decision Records (ADRs)                          | To be created |
+| [architecture-overview.md](architecture-overview.md) | High-level architecture summary                                | ✅            |
+| [tech-stack.md](tech-stack.md)                       | Technology stack rationale                                     | To be created |
+| [patterns.md](patterns.md)                           | Key architectural patterns in use                              | To be created |
 
 ## Architecture Overview
 
 ### System Architecture
 
 **Monorepo Structure**:
+
 - `apps/ui` - Frontend (React + Vite + Electron)
 - `apps/server` - Backend (Express + WebSocket)
 - `libs/` - 7 shared packages with dependency hierarchy
 
 **Communication Patterns**:
+
 - REST API for CRUD operations
 - WebSocket for real-time event streaming
 - Event-driven architecture throughout
@@ -45,7 +47,7 @@ This folder contains architecture diagrams, data schemas, design decisions, and 
 
 3. **Git Worktree Isolation**
    - Each feature in isolated worktree
-   - Protects main branch from AI changes
+   - Protects master branch from AI changes
    - Managed via @automaker/git-utils
 
 4. **File-Based Storage**
@@ -73,6 +75,7 @@ This folder contains architecture diagrams, data schemas, design decisions, and 
 ### c4/
 
 C4 model architecture diagrams:
+
 - **context.md** - System context diagram
 - **container.md** - Container diagram (apps, packages)
 - **component-ui.md** - UI component diagram
@@ -82,7 +85,8 @@ C4 model architecture diagrams:
 ### data/
 
 Data design and schemas:
-- **_index.md** - Data folder overview
+
+- **\_index.md** - Data folder overview
 - **storage-architecture.md** - Complete file system organization, storage hierarchy, backup strategy
 - **feature-schema.md** - Feature JSON structure, field reference, validation rules
 - **settings-schema.md** - Global and project settings, credentials, keyboard shortcuts
@@ -91,6 +95,7 @@ Data design and schemas:
 ### decisions/
 
 Architectural Decision Records (ADRs):
+
 - ADRs documenting key technical choices
 - Format: decision, context, consequences
 
