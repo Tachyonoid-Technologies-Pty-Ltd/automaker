@@ -14,7 +14,6 @@ import {
   getInstallInstructions,
   validateCliInstallation,
 } from '../lib/cli-detection.js';
-import { classifyError, getUserFriendlyErrorMessage } from '../lib/error-handler.js';
 
 describe('CLI Detection Framework', () => {
   describe('findCommand', () => {
@@ -101,77 +100,6 @@ describe('CLI Detection Framework', () => {
       expect(result.valid).toBe(false);
       expect(result.issues.length).toBeGreaterThan(0);
       expect(result.issues).toContain('CLI is not installed');
-    });
-  });
-});
-
-describe('Error Handling System', () => {
-  describe('classifyError', () => {
-    it('should classify authentication errors', () => {
-      const authError = new Error('invalid_api_key: Your API key is invalid');
-      const result = classifyError(authError, 'claude');
-
-      expect(result.type).toBe('authentication');
-      expect(result.severity).toBe('high');
-      expect(result.userMessage).toContain('Authentication failed');
-      expect(result.retryable).toBe(false);
-      expect(result.provider).toBe('claude');
-    });
-
-    it('should classify billing errors', () => {
-      const billingError = new Error('credit balance is too low');
-      const result = classifyError(billingError);
-
-      expect(result.type).toBe('billing');
-      expect(result.severity).toBe('high');
-      expect(result.userMessage).toContain('insufficient credits');
-      expect(result.retryable).toBe(false);
-    });
-
-    it('should classify rate limit errors', () => {
-      const rateLimitError = new Error('Rate limit reached. Try again later.');
-      const result = classifyError(rateLimitError);
-
-      expect(result.type).toBe('rate_limit');
-      expect(result.severity).toBe('medium');
-      expect(result.userMessage).toContain('Rate limit reached');
-      expect(result.retryable).toBe(true);
-    });
-
-    it('should classify network errors', () => {
-      const networkError = new Error('ECONNREFUSED: Connection refused');
-      const result = classifyError(networkError);
-
-      expect(result.type).toBe('network');
-      expect(result.severity).toBe('medium');
-      expect(result.userMessage).toContain('Network connection issue');
-      expect(result.retryable).toBe(true);
-    });
-
-    it('should handle unknown errors', () => {
-      const unknownError = new Error('Something completely unexpected happened');
-      const result = classifyError(unknownError);
-
-      expect(result.type).toBe('unknown');
-      expect(result.severity).toBe('medium');
-      expect(result.userMessage).toContain('unexpected error');
-      expect(result.retryable).toBe(true);
-    });
-  });
-
-  describe('getUserFriendlyErrorMessage', () => {
-    it('should include provider name in message', () => {
-      const error = new Error('invalid_api_key');
-      const message = getUserFriendlyErrorMessage(error, 'claude');
-
-      expect(message).toContain('[CLAUDE]');
-    });
-
-    it('should include suggested action when available', () => {
-      const error = new Error('invalid_api_key');
-      const message = getUserFriendlyErrorMessage(error);
-
-      expect(message).toContain('Verify your API key');
     });
   });
 });
@@ -288,25 +216,6 @@ describe('Error Recovery Tests', () => {
   });
 });
 
-describe('Security Tests', () => {
-  it('should not expose sensitive information in error messages', () => {
-    const errorWithKey = new Error('invalid_api_key: sk-ant-abc123secret456');
-    const message = getUserFriendlyErrorMessage(errorWithKey);
-
-    // Should not expose the actual API key
-    expect(message).not.toContain('sk-ant-abc123secret456');
-    expect(message).toContain('Authentication failed');
-  });
-
-  it('should sanitize file paths in error messages', () => {
-    const errorWithPath = new Error('Permission denied: /home/user/.ssh/id_rsa');
-    const message = getUserFriendlyErrorMessage(errorWithPath);
-
-    // Should not expose sensitive file paths
-    expect(message).not.toContain('/home/user/.ssh/id_rsa');
-  });
-});
-
 // Performance Tests
 describe('Performance Tests', () => {
   it('should detect CLIs within reasonable time', async () => {
@@ -348,26 +257,5 @@ describe('Edge Cases', () => {
 
   it('should handle undefined CLI names', async () => {
     await expect(detectCli(undefined as any)).rejects.toThrow();
-  });
-
-  it('should handle malformed error objects', () => {
-    const testCases = [
-      null,
-      undefined,
-      '',
-      123,
-      [],
-      { nested: { error: { message: 'test' } } },
-      { error: 'simple string error' },
-    ];
-
-    testCases.forEach((error) => {
-      expect(() => {
-        const result = classifyError(error);
-        expect(result).toHaveProperty('type');
-        expect(result).toHaveProperty('severity');
-        expect(result).toHaveProperty('userMessage');
-      }).not.toThrow();
-    });
   });
 });

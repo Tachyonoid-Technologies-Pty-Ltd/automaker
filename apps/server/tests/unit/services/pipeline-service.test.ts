@@ -5,18 +5,34 @@ import os from 'os';
 import { PipelineService } from '@/services/pipeline-service.js';
 import type { PipelineConfig, PipelineStep } from '@automaker/types';
 
-// Mock secure-fs
-vi.mock('@/lib/secure-fs.js', () => ({
+// Shared mock secureFs for both local and @automaker/platform usage
+const mockSecureFs = vi.hoisted(() => ({
   readFile: vi.fn(),
   writeFile: vi.fn(),
   rename: vi.fn(),
   unlink: vi.fn(),
+  access: vi.fn(),
+  copyFile: vi.fn(),
+  readdir: vi.fn(),
+  mkdir: vi.fn(),
+  stat: vi.fn(),
+  lstat: vi.fn(),
+  rm: vi.fn(),
+  rmdir: vi.fn(),
 }));
 
-// Mock ensureAutomakerDir
-vi.mock('@automaker/platform', () => ({
-  ensureAutomakerDir: vi.fn(),
-}));
+// Mock secure-fs (local import used by pipeline-service for reads)
+vi.mock('@/lib/secure-fs.js', () => mockSecureFs);
+
+// Mock @automaker/platform with shared mockSecureFs so atomicWriteJson from @automaker/utils works
+vi.mock('@automaker/platform', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@automaker/platform')>();
+  return {
+    ...actual,
+    secureFs: mockSecureFs,
+    ensureAutomakerDir: vi.fn(),
+  };
+});
 
 import * as secureFs from '@/lib/secure-fs.js';
 import { ensureAutomakerDir } from '@automaker/platform';

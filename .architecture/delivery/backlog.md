@@ -1,6 +1,6 @@
 # Project Backlog
 
-Last Updated: 2026-01-30
+Last Updated: 2026-01-31
 
 ## Overview
 
@@ -78,27 +78,27 @@ _All CRITICAL items resolved on 2026-01-28_
 ### ARCH-002: Consolidate Duplicate Error Handlers
 
 **Source:** Review 2026-01-28
-**Status:** Open
-**Owner:** TBD
+**Status:** Complete
+**Owner:** Jacques
+**Branch:** `feature/provider-ux-enhancements`
 
-**Description:** Two error handler implementations exist with divergent behavior.
+**Description:** Two error handler implementations existed with divergent behavior. Investigation found:
 
-**Affected Files:**
+- `libs/utils/src/error-handler.ts` — canonical, actively used by 15+ files
+- `apps/server/src/lib/error-handler.ts` — dead code, only imported by 1 test file
+- `apps/server/src/routes/common.ts` — duplicate `getErrorMessage` identical to `@automaker/utils`
 
-- `libs/utils/src/error-handler.ts` (canonical)
-- `apps/server/src/lib/error-handler.ts` (duplicate)
+**Resolution:**
 
-**Fix:**
-
-1. Move unique functionality from server's error-handler to `@automaker/utils`
-2. Delete `apps/server/src/lib/error-handler.ts`
-3. Update all imports to use `@automaker/utils`
+1. Deleted dead `apps/server/src/lib/error-handler.ts` (unused in production)
+2. Removed error-handler tests from `cli-integration.test.ts` (tested dead code)
+3. Changed `routes/common.ts` to re-export `getErrorMessage` from `@automaker/utils` (176 downstream files unaffected)
 
 **Acceptance Criteria:**
 
-- [ ] Single error handler in `@automaker/utils`
-- [ ] Server's duplicate removed
-- [ ] All imports updated
+- [x] Single error handler in `@automaker/utils`
+- [x] Server's duplicate removed
+- [x] All imports updated (via re-export in `routes/common.ts`)
 
 ---
 
@@ -128,29 +128,24 @@ _All CRITICAL items resolved on 2026-01-28_
 ### ARCH-004: Remove Duplicate atomicWriteJson Implementations
 
 **Source:** Review 2026-01-28
-**Status:** Open
-**Owner:** TBD
+**Status:** Complete
+**Owner:** Jacques
+**Branch:** `feature/provider-ux-enhancements`
 
-**Description:** `atomicWriteJson` and `readJsonFile` duplicated in 4 service files instead of using `@automaker/utils`.
+**Description:** `atomicWriteJson` duplicated in 3 service files instead of using `@automaker/utils`. (`settings-service.ts` was already using `@automaker/utils`.)
 
 **Affected Files:**
 
-- `apps/server/src/services/event-history-service.ts:40-71`
-- `apps/server/src/services/notification-service.ts:25-57`
-- `apps/server/src/services/pipeline-service.ts:25-57`
-- `apps/server/src/services/settings-service.ts:60-76`
-
-**Fix:** Import from `@automaker/utils`:
-
-```typescript
-import { atomicWriteJson, readJsonFile, readJsonWithRecovery } from '@automaker/utils';
-```
+- `apps/server/src/services/event-history-service.ts` — local `atomicWriteJson` removed, import added from `@automaker/utils`
+- `apps/server/src/services/notification-service.ts` — local `atomicWriteJson` removed, import added from `@automaker/utils`
+- `apps/server/src/services/pipeline-service.ts` — local `atomicWriteJson` removed, import added from `@automaker/utils`
+- `apps/server/tests/unit/services/pipeline-service.test.ts` — mock updated to provide `secureFs` from `@automaker/platform`
 
 **Acceptance Criteria:**
 
-- [ ] Local implementations removed from all 4 files
-- [ ] Imports updated to use `@automaker/utils`
-- [ ] All tests pass
+- [x] Local implementations removed from all 3 files (settings-service was already correct)
+- [x] Imports updated to use `@automaker/utils`
+- [x] All tests pass (1,172/1,172)
 
 ---
 

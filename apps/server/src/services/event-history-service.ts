@@ -11,7 +11,7 @@
  * - Delete old events to manage disk space
  */
 
-import { createLogger } from '@automaker/utils';
+import { createLogger, atomicWriteJson } from '@automaker/utils';
 import * as secureFs from '../lib/secure-fs.js';
 import {
   getEventHistoryDir,
@@ -33,26 +33,6 @@ const logger = createLogger('EventHistoryService');
 
 /** Maximum events to keep in the index (oldest are pruned) */
 const MAX_EVENTS_IN_INDEX = 1000;
-
-/**
- * Atomic file write - write to temp file then rename
- */
-async function atomicWriteJson(filePath: string, data: unknown): Promise<void> {
-  const tempPath = `${filePath}.tmp.${Date.now()}`;
-  const content = JSON.stringify(data, null, 2);
-
-  try {
-    await secureFs.writeFile(tempPath, content, 'utf-8');
-    await secureFs.rename(tempPath, filePath);
-  } catch (error) {
-    try {
-      await secureFs.unlink(tempPath);
-    } catch {
-      // Ignore cleanup errors
-    }
-    throw error;
-  }
-}
 
 /**
  * Safely read JSON file with fallback to default

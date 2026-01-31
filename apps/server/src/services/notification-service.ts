@@ -9,7 +9,7 @@
  * - Long-running operations complete (spec generation)
  */
 
-import { createLogger } from '@automaker/utils';
+import { createLogger, atomicWriteJson } from '@automaker/utils';
 import * as secureFs from '../lib/secure-fs.js';
 import { getNotificationsPath, ensureAutomakerDir } from '@automaker/platform';
 import type { Notification, NotificationsFile, NotificationType } from '@automaker/types';
@@ -18,27 +18,6 @@ import type { EventEmitter } from '../lib/events.js';
 import { randomUUID } from 'crypto';
 
 const logger = createLogger('NotificationService');
-
-/**
- * Atomic file write - write to temp file then rename
- */
-async function atomicWriteJson(filePath: string, data: unknown): Promise<void> {
-  const tempPath = `${filePath}.tmp.${Date.now()}`;
-  const content = JSON.stringify(data, null, 2);
-
-  try {
-    await secureFs.writeFile(tempPath, content, 'utf-8');
-    await secureFs.rename(tempPath, filePath);
-  } catch (error) {
-    // Clean up temp file if it exists
-    try {
-      await secureFs.unlink(tempPath);
-    } catch {
-      // Ignore cleanup errors
-    }
-    throw error;
-  }
-}
 
 /**
  * Safely read JSON file with fallback to default
